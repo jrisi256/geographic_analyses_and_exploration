@@ -40,16 +40,13 @@ vignettes/*.pdf
 .Renviron
 .env
 
-# pkgdown site
-docs/
-
 # translation temp files
 po/*~
 
 # RStudio Connect folder
 rsconnect/
 
-# compiled code 
+# compiled code
 src/*.o
 src/*.so
 src/*.dll
@@ -58,3 +55,8 @@ src/*.dll
 /data/
 /raw/
 
+
+# Python
+.venv/
+__pycache__/
+*.pyc

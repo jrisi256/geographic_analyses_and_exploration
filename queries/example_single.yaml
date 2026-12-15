@@ -1,0 +1,41 @@
+# One query. Results go to raw/wonder/<name>.tsv (+ <name>_notes.txt).
+# With no `name:`, the file name (example_single) is used.
+#
+# Run with:  uv run wonder --config queries/example_single.yaml
+
+dataset: ucd-icd10-expanded          # or ucd-icd10 (1999-2020)
+
+# Group Results By: 1-5 variables, by label or code.
+# See every choice with:  uv run wonder --list-choices ucd-icd10-expanded
+group_by: [State, Year]
+
+# Deaths, Population and Crude Rate are always included.
+# Choices: crude_rate_ci, crude_rate_se, percent_of_total,
+#          age_adjusted_rate, age_adjusted_ci, age_adjusted_se
+# Default: [crude_rate_ci, crude_rate_se]
+measures: [crude_rate_ci, crude_rate_se]
+
+title: Drug overdose deaths by state and year
+
+# Age filter. type: ten_year (default), five_year, single_year or infant.
+# values: all (default) or a list of labels/codes, e.g. ["25-34 years", "35-44"]
+age_groups:
+  type: ten_year
+  values: all
+
+# Single years, ranges ("2018-2020"), or month codes ("2020/01"). Default: all.
+years: 2019-2023
+
+# ICD-10 underlying cause codes. Ranges like X40-X44 are expanded to
+# X40, X41, ..., X44 because WONDER rejects ranges. To use one of WONDER's
+# chapter / sub-chapter ids instead, prefix it with "=" (e.g. =C00-D48).
+# Default: all causes.
+icd10: [X40-X44, X60-X64, X85, Y10-Y14]
+
+# Other Options (these are the defaults; export is always on).
+options:
+  show_totals: true
+  show_zeros: true
+  show_suppressed: true
+  precision: 4
+  timeout_minutes: 10

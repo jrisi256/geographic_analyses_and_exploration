@@ -1,0 +1,49 @@
+# Spec for wonder-build. Generate the batch file with:
+#   uv run wonder-build queries/specs/despair_homicide.yaml
+#
+# For every dataset x cause, one query per year pattern: all years, then each
+# set of years leaving exactly one out. Cause groups follow
+# docs/deaths-of-despair_homicides.xlsx. Codes can be single codes, ranges within
+# one letter (X40-X44, expanded to X40..X44), or WONDER chapter / sub-chapter
+# ids prefixed with "=" (=V01-V99).
+
+output: queries/despair_homicide_county.yaml
+group_by: [County]
+
+datasets:                      # name prefix: WONDER dataset and years
+  ucd2018: {dataset: ucd-icd10-expanded, years: 2018-2024}
+  ucd1999: {dataset: ucd-icd10, years: 1999-2017}
+
+allcause: true                 # also query all deaths ("allcause")
+complements: true              # also query everything except each cause ("not_<cause>")
+
+causes:
+  # Case & Deaton 2015
+  cd2015_alcohol: [X45, Y15]
+  cd2015_drugs: [X40-X44, Y10-Y14, Y45, Y47, Y49]
+  cd2015_liver: [K70, K73, K74.0-K74.6]
+  # Case & Deaton 2023
+  cd2023_alcohol: [X45, Y15, F10, G31.2]
+  cd2023_drugs: [X40-X44, Y10-Y14, F11-F16, F18, F19]
+  cd2023_liver: [K70, K74.6]
+  # Joint Economic Committee 2019
+  jec2019_alcohol: [X45, Y15, F10, G31.2, E24.4, G62.1, G72.1, I42.6, K29.2, K85.2, K86.0, R78.0, O35.4, P04.3, Q86.0]
+  jec2019_drugs: [X40-X44, Y10-Y14, F11-F16]
+  # CDC/NCHS (Pain in the Nation); F1x "except .6" written out
+  nchs_alcohol: [X45, Y15, F10, G31.2, E24.4, G62.1, G72.1, I42.6, K29.2, K85.2, K86.0, R78.0]
+  nchs_drugs: [X40-X44, Y10-Y14,
+               F11.0-F11.5, F11.7-F11.9, F12.0-F12.5, F12.7-F12.9, F13.0-F13.5, F13.7-F13.9,
+               F14.0-F14.5, F14.7-F14.9, F15.0-F15.5, F15.7-F15.9, F16.0-F16.5, F16.7-F16.9,
+               F18.0-F18.5, F18.7-F18.9, F19.0-F19.5, F19.7-F19.9,
+               F17.0, F17.3-F17.5, F17.7-F17.9, R78.1-R78.5,
+               D52.1, D59.0, D59.2, D61.1, D64.2, E06.4, E16.0, E23.1, E24.2, E27.3, E66.1,
+               G21.1, G24.0, G25.1, G25.4, G25.6, G44.4, G62.0, G72.0, I95.2, J70.2-J70.4,
+               K85.3, L10.5, L27.0, L27.1, M10.2, M32.0, M80.4, M81.4, M83.5, M87.1, R50.2]
+  # JEC 2019 and CDC/NCHS share one liver definition
+  jec_nchs_liver: [K70]
+  # Identical across all four sources
+  suicide: [X60-X64, X65, X66-X84, Y87.0]
+  # Homicide, without and with legal intervention (excluding Y35.5, legal execution)
+  homicide: [X85-X99, Y00-Y05, Y06.0-Y06.2, Y06.8, Y06.9, Y07.0-Y07.3, Y07.8, Y07.9, Y08, Y09, Y87.1]
+  homicide_legal: [X85-X99, Y00-Y05, Y06.0-Y06.2, Y06.8, Y06.9, Y07.0-Y07.3, Y07.8, Y07.9, Y08, Y09, Y87.1,
+                   Y35.0-Y35.4, Y35.6, Y35.7]

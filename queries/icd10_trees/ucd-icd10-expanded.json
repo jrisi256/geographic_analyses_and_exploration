@@ -1,0 +1,3486 @@
+{
+"A00-B99": [
+"A00-B99 (Certain infectious and parasitic diseases)",
+true
+],
+"C00-D48": [
+"C00-D48 (Neoplasms)",
+true
+],
+"D50": [
+"D50 (Iron deficiency anaemia)",
+true
+],
+"D50-D53": [
+"D50-D53 (Nutritional anaemias)",
+true
+],
+"D50-D89": [
+"D50-D89 (Diseases of the blood and blood-forming organs and certain disorders involving the immune mechanism)",
+true
+],
+"D51": [
+"D51 (Vitamin B12 deficiency anaemia)",
+true
+],
+"D52": [
+"D52 (Folate deficiency anaemia)",
+true
+],
+"D52.0": [
+"D52.0 (Dietary folate deficiency anaemia)",
+false
+],
+"D52.1": [
+"D52.1 (Drug-induced folate deficiency anaemia)",
+false
+],
+"D52.8": [
+"D52.8 (Other folate deficiency anaemias)",
+false
+],
+"D52.9": [
+"D52.9 (Folate deficiency anaemia, unspecified)",
+false
+],
+"D53": [
+"D53 (Other nutritional anaemias)",
+true
+],
+"D55": [
+"D55 (Anaemia due to enzyme disorders)",
+true
+],
+"D55-D59": [
+"D55-D59 (Haemolytic anaemias)",
+true
+],
+"D56": [
+"D56 (Thalassaemia)",
+true
+],
+"D57": [
+"D57 (Sickle-cell disorders)",
+true
+],
+"D58": [
+"D58 (Other hereditary haemolytic anaemias)",
+true
+],
+"D59": [
+"D59 (Acquired haemolytic anaemia)",
+true
+],
+"D59.0": [
+"D59.0 (Drug-induced autoimmune haemolytic anaemia)",
+false
+],
+"D59.1": [
+"D59.1 (Other autoimmune haemolytic anaemias)",
+false
+],
+"D59.2": [
+"D59.2 (Drug-induced nonautoimmune haemolytic anaemia)",
+false
+],
+"D59.3": [
+"D59.3 (Haemolytic-uraemic syndrome)",
+false
+],
+"D59.4": [
+"D59.4 (Other nonautoimmune haemolytic anaemias)",
+false
+],
+"D59.5": [
+"D59.5 (Paroxysmal nocturnal haemoglobinuria [Marchiafava-Micheli])",
+false
+],
+"D59.6": [
+"D59.6 (Haemoglobinuria due to haemolysis from other external causes)",
+false
+],
+"D59.8": [
+"D59.8 (Other acquired haemolytic anaemias)",
+false
+],
+"D59.9": [
+"D59.9 (Acquired haemolytic anaemia, unspecified)",
+false
+],
+"D60": [
+"D60 (Acquired pure red cell aplasia [erythroblastopenia])",
+true
+],
+"D60-D64": [
+"D60-D64 (Aplastic and other anaemias)",
+true
+],
+"D61": [
+"D61 (Other aplastic anaemias)",
+true
+],
+"D61.0": [
+"D61.0 (Constitutional aplastic anaemia)",
+false
+],
+"D61.1": [
+"D61.1 (Drug-induced aplastic anaemia)",
+false
+],
+"D61.2": [
+"D61.2 (Aplastic anaemia due to other external agents)",
+false
+],
+"D61.3": [
+"D61.3 (Idiopathic aplastic anaemia)",
+false
+],
+"D61.8": [
+"D61.8 (Other specified aplastic anaemias)",
+false
+],
+"D61.9": [
+"D61.9 (Aplastic anaemia, unspecified)",
+false
+],
+"D62": [
+"D62 (Acute posthaemorrhagic anaemia)",
+false
+],
+"D64": [
+"D64 (Other anaemias)",
+true
+],
+"D64.0": [
+"D64.0 (Hereditary sideroblastic anaemia)",
+false
+],
+"D64.1": [
+"D64.1 (Secondary sideroblastic anaemia due to disease)",
+false
+],
+"D64.2": [
+"D64.2 (Secondary sideroblastic anaemia due to drugs and toxins)",
+false
+],
+"D64.3": [
+"D64.3 (Other sideroblastic anaemias)",
+false
+],
+"D64.4": [
+"D64.4 (Congenital dyserythropoietic anaemia)",
+false
+],
+"D64.8": [
+"D64.8 (Other specified anaemias)",
+false
+],
+"D64.9": [
+"D64.9 (Anaemia, unspecified)",
+false
+],
+"D65-D69": [
+"D65-D69 (Coagulation defects, purpura and other haemorrhagic conditions)",
+true
+],
+"D70-D76": [
+"D70-D76 (Other diseases of blood and blood-forming organs)",
+true
+],
+"D80-D89": [
+"D80-D89 (Certain disorders involving the immune mechanism)",
+true
+],
+"E00": [
+"E00 (Congenital iodine-deficiency syndrome)",
+true
+],
+"E00-E07": [
+"E00-E07 (Disorders of thyroid gland)",
+true
+],
+"E00-E88": [
+"E00-E88 (Endocrine, nutritional and metabolic diseases)",
+true
+],
+"E01": [
+"E01 (Iodine-deficiency-related thyroid disorders and allied conditions)",
+true
+],
+"E02": [
+"E02 (Subclinical iodine-deficiency hypothyroidism)",
+false
+],
+"E03": [
+"E03 (Other hypothyroidism)",
+true
+],
+"E04": [
+"E04 (Other nontoxic goitre)",
+true
+],
+"E05": [
+"E05 (Thyrotoxicosis [hyperthyroidism])",
+true
+],
+"E06": [
+"E06 (Thyroiditis)",
+true
+],
+"E06.0": [
+"E06.0 (Acute thyroiditis)",
+false
+],
+"E06.1": [
+"E06.1 (Subacute thyroiditis)",
+false
+],
+"E06.2": [
+"E06.2 (Chronic thyroiditis with transient thyrotoxicosis)",
+false
+],
+"E06.3": [
+"E06.3 (Autoimmune thyroiditis)",
+false
+],
+"E06.4": [
+"E06.4 (Drug-induced thyroiditis)",
+false
+],
+"E06.5": [
+"E06.5 (Other chronic thyroiditis)",
+false
+],
+"E06.9": [
+"E06.9 (Thyroiditis, unspecified)",
+false
+],
+"E07": [
+"E07 (Other disorders of thyroid)",
+true
+],
+"E10-E14": [
+"E10-E14 (Diabetes mellitus)",
+true
+],
+"E15": [
+"E15 (Nondiabetic hypoglycaemic coma)",
+false
+],
+"E15-E16": [
+"E15-E16 (Other disorders of glucose regulation and pancreatic internal secretion)",
+true
+],
+"E16": [
+"E16 (Other disorders of pancreatic internal secretion)",
+true
+],
+"E16.0": [
+"E16.0 (Drug-induced hypoglycaemia without coma)",
+false
+],
+"E16.1": [
+"E16.1 (Other hypoglycaemia)",
+false
+],
+"E16.2": [
+"E16.2 (Hypoglycaemia, unspecified)",
+false
+],
+"E16.3": [
+"E16.3 (Increased secretion of glucagon)",
+false
+],
+"E16.4": [
+"E16.4 (Abnormal secretion of gastrin)",
+false
+],
+"E16.8": [
+"E16.8 (Other specified disorders of pancreatic internal secretion)",
+false
+],
+"E16.9": [
+"E16.9 (Disorder of pancreatic internal secretion, unspecified)",
+false
+],
+"E20": [
+"E20 (Hypoparathyroidism)",
+true
+],
+"E20-E34": [
+"E20-E34 (Disorders of other endocrine glands)",
+true
+],
+"E21": [
+"E21 (Hyperparathyroidism and other disorders of parathyroid gland)",
+true
+],
+"E22": [
+"E22 (Hyperfunction of pituitary gland)",
+true
+],
+"E23": [
+"E23 (Hypofunction and other disorders of pituitary gland)",
+true
+],
+"E23.0": [
+"E23.0 (Hypopituitarism)",
+false
+],
+"E23.1": [
+"E23.1 (Drug-induced hypopituitarism)",
+false
+],
+"E23.2": [
+"E23.2 (Diabetes insipidus)",
+false
+],
+"E23.3": [
+"E23.3 (Hypothalamic dysfunction, not elsewhere classified)",
+false
+],
+"E23.6": [
+"E23.6 (Other disorders of pituitary gland)",
+false
+],
+"E23.7": [
+"E23.7 (Disorder of pituitary gland, unspecified)",
+false
+],
+"E24": [
+"E24 (Cushing syndrome)",
+true
+],
+"E24.0": [
+"E24.0 (Pituitary-dependent Cushing disease)",
+false
+],
+"E24.1": [
+"E24.1 (Nelson syndrome)",
+false
+],
+"E24.2": [
+"E24.2 (Drug-induced Cushing syndrome)",
+false
+],
+"E24.3": [
+"E24.3 (Ectopic ACTH syndrome)",
+false
+],
+"E24.4": [
+"E24.4 (Alcohol-induced pseudo-Cushing syndrome)",
+false
+],
+"E24.8": [
+"E24.8 (Other Cushing syndrome)",
+false
+],
+"E24.9": [
+"E24.9 (Cushing syndrome, unspecified)",
+false
+],
+"E25": [
+"E25 (Adrenogenital disorders)",
+true
+],
+"E26": [
+"E26 (Hyperaldosteronism)",
+true
+],
+"E27": [
+"E27 (Other disorders of adrenal gland)",
+true
+],
+"E27.0": [
+"E27.0 (Other adrenocortical overactivity)",
+false
+],
+"E27.1": [
+"E27.1 (Primary adrenocortical insufficiency)",
+false
+],
+"E27.2": [
+"E27.2 (Addisonian crisis)",
+false
+],
+"E27.3": [
+"E27.3 (Drug-induced adrenocortical insufficiency)",
+false
+],
+"E27.4": [
+"E27.4 (Other and unspecified adrenocortical insufficiency)",
+false
+],
+"E27.5": [
+"E27.5 (Adrenomedullary hyperfunction)",
+false
+],
+"E27.8": [
+"E27.8 (Other specified disorders of adrenal gland)",
+false
+],
+"E27.9": [
+"E27.9 (Disorder of adrenal gland, unspecified)",
+false
+],
+"E28": [
+"E28 (Ovarian dysfunction)",
+true
+],
+"E29": [
+"E29 (Testicular dysfunction)",
+true
+],
+"E30": [
+"E30 (Disorders of puberty, not elsewhere classified)",
+true
+],
+"E31": [
+"E31 (Polyglandular dysfunction)",
+true
+],
+"E32": [
+"E32 (Diseases of thymus)",
+true
+],
+"E34": [
+"E34 (Other endocrine disorders)",
+true
+],
+"E40-E46": [
+"E40-E46 (Malnutrition)",
+true
+],
+"E50-E64": [
+"E50-E64 (Other nutritional deficiencies)",
+true
+],
+"E65": [
+"E65 (Localized adiposity)",
+false
+],
+"E65-E68": [
+"E65-E68 (Obesity and other hyperalimentation)",
+true
+],
+"E66": [
+"E66 (Obesity)",
+true
+],
+"E66.0": [
+"E66.0 (Obesity due to excess calories)",
+false
+],
+"E66.1": [
+"E66.1 (Drug-induced obesity)",
+false
+],
+"E66.2": [
+"E66.2 (Extreme obesity with alveolar hypoventilation)",
+false
+],
+"E66.8": [
+"E66.8 (Other obesity)",
+false
+],
+"E66.9": [
+"E66.9 (Obesity, unspecified)",
+false
+],
+"E67": [
+"E67 (Other hyperalimentation)",
+true
+],
+"E68": [
+"E68 (Sequelae of hyperalimentation)",
+false
+],
+"E70-E88": [
+"E70-E88 (Metabolic disorders)",
+true
+],
+"F01-F09": [
+"F01-F09 (Organic, including symptomatic, mental disorders)",
+true
+],
+"F01-F99": [
+"F01-F99 (Mental and behavioural disorders)",
+true
+],
+"F10": [
+"F10 (Mental and behavioural disorders due to use of alcohol)",
+true
+],
+"F10-F19": [
+"F10-F19 (Mental and behavioural disorders due to psychoactive substance use)",
+true
+],
+"F11": [
+"F11 (Mental and behavioural disorders due to use of opioids)",
+true
+],
+"F11.0": [
+"F11.0 (Mental and behavioural disorders due to use of opioids, acute intoxication)",
+false
+],
+"F11.1": [
+"F11.1 (Mental and behavioural disorders due to use of opioids, harmful use)",
+false
+],
+"F11.2": [
+"F11.2 (Mental and behavioural disorders due to use of opioids, dependence syndrome)",
+false
+],
+"F11.3": [
+"F11.3 (Mental and behavioural disorders due to use of opioids, withdrawal state)",
+false
+],
+"F11.4": [
+"F11.4 (Mental and behavioural disorders due to use of opioids, withdrawal state with delirium)",
+false
+],
+"F11.5": [
+"F11.5 (Mental and behavioural disorders due to use of opioids, psychotic disorder)",
+false
+],
+"F11.6": [
+"F11.6 (Mental and behavioural disorders due to use of opioids, amnesic syndrome)",
+false
+],
+"F11.7": [
+"F11.7 (Mental and behavioural disorders due to use of opioids, residual and late-onset psychotic disorder)",
+false
+],
+"F11.8": [
+"F11.8 (Mental and behavioural disorders due to use of opioids, other mental and behavioural disorders)",
+false
+],
+"F11.9": [
+"F11.9 (Mental and behavioural disorders due to use of opioids, unspecified mental and behavioural disorder)",
+false
+],
+"F12": [
+"F12 (Mental and behavioural disorders due to use of cannabinoids)",
+true
+],
+"F12.0": [
+"F12.0 (Mental and behavioural disorders due to use of cannabinoids, acute intoxication)",
+false
+],
+"F12.1": [
+"F12.1 (Mental and behavioural disorders due to use of cannabinoids, harmful use)",
+false
+],
+"F12.2": [
+"F12.2 (Mental and behavioural disorders due to use of cannabinoids, dependence syndrome)",
+false
+],
+"F12.3": [
+"F12.3 (Mental and behavioural disorders due to use of cannabinoids, withdrawal state)",
+false
+],
+"F12.4": [
+"F12.4 (Mental and behavioural disorders due to use of cannabinoids, withdrawal state with delirium)",
+false
+],
+"F12.5": [
+"F12.5 (Mental and behavioural disorders due to use of cannabinoids, psychotic disorder)",
+false
+],
+"F12.6": [
+"F12.6 (Mental and behavioural disorders due to use of cannabinoids, amnesic syndrome)",
+false
+],
+"F12.7": [
+"F12.7 (Mental and behavioural disorders due to use of cannabinoids, residual and late-onset psychotic disorder)",
+false
+],
+"F12.8": [
+"F12.8 (Mental and behavioural disorders due to use of cannabinoids, other mental and behavioural disorders)",
+false
+],
+"F12.9": [
+"F12.9 (Mental and behavioural disorders due to use of cannabinoids, unspecified mental and behavioural disorder)",
+false
+],
+"F13": [
+"F13 (Mental and behavioural disorders due to use of sedatives or hypnotics)",
+true
+],
+"F13.0": [
+"F13.0 (Mental and behavioural disorders due to use of sedatives or hypnotics, acute intoxication)",
+false
+],
+"F13.1": [
+"F13.1 (Mental and behavioural disorders due to use of sedatives or hypnotics, harmful use)",
+false
+],
+"F13.2": [
+"F13.2 (Mental and behavioural disorders due to use of sedatives or hypnotics, dependence syndrome)",
+false
+],
+"F13.3": [
+"F13.3 (Mental and behavioural disorders due to use of sedatives or hypnotics, withdrawal state)",
+false
+],
+"F13.4": [
+"F13.4 (Mental and behavioural disorders due to use of sedatives or hypnotics, withdrawal state with delirium)",
+false
+],
+"F13.5": [
+"F13.5 (Mental and behavioural disorders due to use of sedatives or hypnotics, psychotic disorder)",
+false
+],
+"F13.6": [
+"F13.6 (Mental and behavioural disorders due to use of sedatives or hypnotics, amnesic syndrome)",
+false
+],
+"F13.7": [
+"F13.7 (Mental and behavioural disorders due to use of sedatives or hypnotics, residual and late-onset psychotic disorder)",
+false
+],
+"F13.8": [
+"F13.8 (Mental and behavioural disorders due to use of sedatives or hypnotics, other mental and behavioural disorders)",
+false
+],
+"F13.9": [
+"F13.9 (Mental and behavioural disorders due to use of sedatives or hypnotics, unspecified mental and behavioural disorder)",
+false
+],
+"F14": [
+"F14 (Mental and behavioural disorders due to use of cocaine)",
+true
+],
+"F14.0": [
+"F14.0 (Mental and behavioural disorders due to use of cocaine, acute intoxication)",
+false
+],
+"F14.1": [
+"F14.1 (Mental and behavioural disorders due to use of cocaine, harmful use)",
+false
+],
+"F14.2": [
+"F14.2 (Mental and behavioural disorders due to use of cocaine, dependence syndrome)",
+false
+],
+"F14.3": [
+"F14.3 (Mental and behavioural disorders due to use of cocaine, withdrawal state)",
+false
+],
+"F14.4": [
+"F14.4 (Mental and behavioural disorders due to use of cocaine, withdrawal state with delirium)",
+false
+],
+"F14.5": [
+"F14.5 (Mental and behavioural disorders due to use of cocaine, psychotic disorder)",
+false
+],
+"F14.6": [
+"F14.6 (Mental and behavioural disorders due to use of cocaine, amnesic syndrome)",
+false
+],
+"F14.7": [
+"F14.7 (Mental and behavioural disorders due to use of cocaine, residual and late-onset psychotic disorder)",
+false
+],
+"F14.8": [
+"F14.8 (Mental and behavioural disorders due to use of cocaine, other mental and behavioural disorders)",
+false
+],
+"F14.9": [
+"F14.9 (Mental and behavioural disorders due to use of cocaine, unspecified mental and behavioural disorder)",
+false
+],
+"F15": [
+"F15 (Mental and behavioural disorders due to use of other stimulants, including caffeine)",
+true
+],
+"F15.0": [
+"F15.0 (Mental and behavioural disorders due to use of other stimulants, including caffeine, acute intoxication)",
+false
+],
+"F15.1": [
+"F15.1 (Mental and behavioural disorders due to use of other stimulants, including caffeine, harmful use)",
+false
+],
+"F15.2": [
+"F15.2 (Mental and behavioural disorders due to use of other stimulants, including caffeine, dependence syndrome)",
+false
+],
+"F15.3": [
+"F15.3 (Mental and behavioural disorders due to use of other stimulants, including caffeine, withdrawal state)",
+false
+],
+"F15.4": [
+"F15.4 (Mental and behavioural disorders due to use of other stimulants, including caffeine, withdrawal state with delirium)",
+false
+],
+"F15.5": [
+"F15.5 (Mental and behavioural disorders due to use of other stimulants, including caffeine, psychotic disorder)",
+false
+],
+"F15.6": [
+"F15.6 (Mental and behavioural disorders due to use of other stimulants, including caffeine, amnesic syndrome)",
+false
+],
+"F15.7": [
+"F15.7 (Mental and behavioural disorders due to use of other stimulants, including caffeine, residual and late-onset psychotic disorder)",
+false
+],
+"F15.8": [
+"F15.8 (Mental and behavioural disorders due to use of other stimulants, including caffeine, other mental and behavioural disorders)",
+false
+],
+"F15.9": [
+"F15.9 (Mental and behavioural disorders due to use of other stimulants, including caffeine, unspecified mental and behavioural disorder)",
+false
+],
+"F16": [
+"F16 (Mental and behavioural disorders due to use of hallucinogens)",
+true
+],
+"F16.0": [
+"F16.0 (Mental and behavioural disorders due to use of hallucinogens, acute intoxication)",
+false
+],
+"F16.1": [
+"F16.1 (Mental and behavioural disorders due to use of hallucinogens, harmful use)",
+false
+],
+"F16.2": [
+"F16.2 (Mental and behavioural disorders due to use of hallucinogens, dependence syndrome)",
+false
+],
+"F16.3": [
+"F16.3 (Mental and behavioural disorders due to use of hallucinogens, withdrawal state)",
+false
+],
+"F16.4": [
+"F16.4 (Mental and behavioural disorders due to use of hallucinogens, withdrawal state with delirium)",
+false
+],
+"F16.5": [
+"F16.5 (Mental and behavioural disorders due to use of hallucinogens, psychotic disorder)",
+false
+],
+"F16.6": [
+"F16.6 (Mental and behavioural disorders due to use of hallucinogens, amnesic syndrome)",
+false
+],
+"F16.7": [
+"F16.7 (Mental and behavioural disorders due to use of hallucinogens, residual and late-onset psychotic disorder)",
+false
+],
+"F16.8": [
+"F16.8 (Mental and behavioural disorders due to use of hallucinogens, other mental and behavioural disorders)",
+false
+],
+"F16.9": [
+"F16.9 (Mental and behavioural disorders due to use of hallucinogens, unspecified mental and behavioural disorder)",
+false
+],
+"F17": [
+"F17 (Mental and behavioural disorders due to use of tobacco)",
+true
+],
+"F17.0": [
+"F17.0 (Mental and behavioural disorders due to use of tobacco, acute intoxication)",
+false
+],
+"F17.1": [
+"F17.1 (Mental and behavioural disorders due to use of tobacco, harmful use)",
+false
+],
+"F17.2": [
+"F17.2 (Mental and behavioural disorders due to use of tobacco, dependence syndrome)",
+false
+],
+"F17.3": [
+"F17.3 (Mental and behavioural disorders due to use of tobacco, withdrawal state)",
+false
+],
+"F17.4": [
+"F17.4 (Mental and behavioural disorders due to use of tobacco, withdrawal state with delirium)",
+false
+],
+"F17.5": [
+"F17.5 (Mental and behavioural disorders due to use of tobacco, psychotic disorder)",
+false
+],
+"F17.6": [
+"F17.6 (Mental and behavioural disorders due to use of tobacco, amnesic syndrome)",
+false
+],
+"F17.7": [
+"F17.7 (Mental and behavioural disorders due to use of tobacco, residual and late-onset psychotic disorder)",
+false
+],
+"F17.8": [
+"F17.8 (Mental and behavioural disorders due to use of tobacco, other mental and behavioural disorders)",
+false
+],
+"F17.9": [
+"F17.9 (Mental and behavioural disorders due to use of tobacco, unspecified mental and behavioural disorder)",
+false
+],
+"F18": [
+"F18 (Mental and behavioural disorders due to use of volatile solvents)",
+true
+],
+"F18.0": [
+"F18.0 (Mental and behavioural disorders due to use of volatile solvents, acute intoxication)",
+false
+],
+"F18.1": [
+"F18.1 (Mental and behavioural disorders due to use of volatile solvents, harmful use)",
+false
+],
+"F18.2": [
+"F18.2 (Mental and behavioural disorders due to use of volatile solvents, dependence syndrome)",
+false
+],
+"F18.3": [
+"F18.3 (Mental and behavioural disorders due to use of volatile solvents, withdrawal state)",
+false
+],
+"F18.4": [
+"F18.4 (Mental and behavioural disorders due to use of volatile solvents, withdrawal state with delirium)",
+false
+],
+"F18.5": [
+"F18.5 (Mental and behavioural disorders due to use of volatile solvents, psychotic disorder)",
+false
+],
+"F18.6": [
+"F18.6 (Mental and behavioural disorders due to use of volatile solvents, amnesic syndrome)",
+false
+],
+"F18.7": [
+"F18.7 (Mental and behavioural disorders due to use of volatile solvents, residual and late-onset psychotic disorder)",
+false
+],
+"F18.8": [
+"F18.8 (Mental and behavioural disorders due to use of volatile solvents, other mental and behavioural disorders)",
+false
+],
+"F18.9": [
+"F18.9 (Mental and behavioural disorders due to use of volatile solvents, unspecified mental and behavioural disorder)",
+false
+],
+"F19": [
+"F19 (Mental and behavioural disorders due to multiple drug use and use of other psychoactive substances)",
+true
+],
+"F19.0": [
+"F19.0 (Mental and behavioural disorders due to multiple drug use and use of other psychoactive substances, acute intoxication)",
+false
+],
+"F19.1": [
+"F19.1 (Mental and behavioural disorders due to multiple drug use and use of other psychoactive substances, harmful use)",
+false
+],
+"F19.2": [
+"F19.2 (Mental and behavioural disorders due to multiple drug use and use of other psychoactive substances, dependence syndrome)",
+false
+],
+"F19.3": [
+"F19.3 (Mental and behavioural disorders due to multiple drug use and use of other psychoactive substances, withdrawal state)",
+false
+],
+"F19.4": [
+"F19.4 (Mental and behavioural disorders due to multiple drug use and use of other psychoactive substances, withdrawal state with delirium)",
+false
+],
+"F19.5": [
+"F19.5 (Mental and behavioural disorders due to multiple drug use and use of other psychoactive substances, psychotic disorder)",
+false
+],
+"F19.6": [
+"F19.6 (Mental and behavioural disorders due to multiple drug use and use of other psychoactive substances, amnesic syndrome)",
+false
+],
+"F19.7": [
+"F19.7 (Mental and behavioural disorders due to multiple drug use and use of other psychoactive substances, residual and late-onset psychotic disorder)",
+false
+],
+"F19.8": [
+"F19.8 (Mental and behavioural disorders due to multiple drug use and use of other psychoactive substances, other mental and behavioural disorders)",
+false
+],
+"F19.9": [
+"F19.9 (Mental and behavioural disorders due to multiple drug use and use of other psychoactive substances, unspecified mental and behavioural disorder)",
+false
+],
+"F20-F29": [
+"F20-F29 (Schizophrenia, schizotypal and delusional disorders)",
+true
+],
+"F30-F39": [
+"F30-F39 (Mood [affective] disorders)",
+true
+],
+"F40-F48": [
+"F40-F48 (Neurotic, stress-related and somatoform disorders)",
+true
+],
+"F50-F59": [
+"F50-F59 (Behavioural syndromes associated with physiological disturbances and physical factors)",
+true
+],
+"F60-F69": [
+"F60-F69 (Disorders of adult personality and behaviour)",
+true
+],
+"F70-F79": [
+"F70-F79 (Mental retardation)",
+true
+],
+"F80-F89": [
+"F80-F89 (Disorders of psychological development)",
+true
+],
+"F90-F98": [
+"F90-F98 (Behavioural and emotional disorders with onset usually occurring in childhood and adolescence)",
+true
+],
+"F99-F99": [
+"F99-F99 (Unspecified mental disorder)",
+true
+],
+"G00-G09": [
+"G00-G09 (Inflammatory diseases of the central nervous system)",
+true
+],
+"G00-G98": [
+"G00-G98 (Diseases of the nervous system)",
+true
+],
+"G10-G14": [
+"G10-G14 (Systemic atrophies primarily affecting the central nervous system)",
+true
+],
+"G20": [
+"G20 (Parkinson disease)",
+false
+],
+"G20-G25": [
+"G20-G25 (Extrapyramidal and movement disorders)",
+true
+],
+"G21": [
+"G21 (Secondary parkinsonism)",
+true
+],
+"G21.0": [
+"G21.0 (Malignant neuroleptic syndrome)",
+false
+],
+"G21.1": [
+"G21.1 (Other drug-induced secondary parkinsonism)",
+false
+],
+"G21.2": [
+"G21.2 (Secondary parkinsonism due to other external agents)",
+false
+],
+"G21.3": [
+"G21.3 (Postencephalitic parkinsonism)",
+false
+],
+"G21.4": [
+"G21.4 (Vascular parkinsonism)",
+false
+],
+"G21.8": [
+"G21.8 (Other secondary parkinsonism)",
+false
+],
+"G21.9": [
+"G21.9 (Secondary parkinsonism, unspecified)",
+false
+],
+"G23": [
+"G23 (Other degenerative diseases of basal ganglia)",
+true
+],
+"G24": [
+"G24 (Dystonia)",
+true
+],
+"G24.0": [
+"G24.0 (Drug-induced dystonia)",
+false
+],
+"G24.1": [
+"G24.1 (Idiopathic familial dystonia)",
+false
+],
+"G24.2": [
+"G24.2 (Idiopathic nonfamilial dystonia)",
+false
+],
+"G24.3": [
+"G24.3 (Spasmodic torticollis)",
+false
+],
+"G24.4": [
+"G24.4 (Idiopathic orofacial dystonia)",
+false
+],
+"G24.5": [
+"G24.5 (Blepharospasm)",
+false
+],
+"G24.8": [
+"G24.8 (Other dystonia)",
+false
+],
+"G24.9": [
+"G24.9 (Dystonia, unspecified)",
+false
+],
+"G25": [
+"G25 (Other extrapyramidal and movement disorders)",
+true
+],
+"G25.0": [
+"G25.0 (Essential tremor)",
+false
+],
+"G25.1": [
+"G25.1 (Drug-induced tremor)",
+false
+],
+"G25.2": [
+"G25.2 (Other specified forms of tremor)",
+false
+],
+"G25.3": [
+"G25.3 (Myoclonus)",
+false
+],
+"G25.4": [
+"G25.4 (Drug-induced chorea)",
+false
+],
+"G25.5": [
+"G25.5 (Other chorea)",
+false
+],
+"G25.6": [
+"G25.6 (Drug-induced tics and other tics of organic origin)",
+false
+],
+"G25.8": [
+"G25.8 (Other specified extrapyramidal and movement disorders)",
+false
+],
+"G25.9": [
+"G25.9 (Extrapyramidal and movement disorder, unspecified)",
+false
+],
+"G30": [
+"G30 (Alzheimer disease)",
+true
+],
+"G30-G31": [
+"G30-G31 (Other degenerative diseases of the nervous system)",
+true
+],
+"G31": [
+"G31 (Other degenerative diseases of nervous system, not elsewhere classified)",
+true
+],
+"G31.0": [
+"G31.0 (Circumscribed brain atrophy)",
+false
+],
+"G31.1": [
+"G31.1 (Senile degeneration of brain, not elsewhere classified)",
+false
+],
+"G31.2": [
+"G31.2 (Degeneration of nervous system due to alcohol)",
+false
+],
+"G31.8": [
+"G31.8 (Other specified degenerative diseases of nervous system)",
+false
+],
+"G31.9": [
+"G31.9 (Degenerative disease of nervous system, unspecified)",
+false
+],
+"G35-G37": [
+"G35-G37 (Demyelinating diseases of the central nervous system)",
+true
+],
+"G40": [
+"G40 (Epilepsy)",
+true
+],
+"G40-G47": [
+"G40-G47 (Episodic and paroxysmal disorders)",
+true
+],
+"G41": [
+"G41 (Status epilepticus)",
+true
+],
+"G43": [
+"G43 (Migraine)",
+true
+],
+"G44": [
+"G44 (Other headache syndromes)",
+true
+],
+"G44.0": [
+"G44.0 (Cluster headache syndrome)",
+false
+],
+"G44.1": [
+"G44.1 (Vascular headache, not elsewhere classified)",
+false
+],
+"G44.2": [
+"G44.2 (Tension-type headache)",
+false
+],
+"G44.3": [
+"G44.3 (Chronic post-traumatic headache)",
+false
+],
+"G44.4": [
+"G44.4 (Drug-induced headache, not elsewhere classified)",
+false
+],
+"G44.8": [
+"G44.8 (Other specified headache syndromes)",
+false
+],
+"G45": [
+"G45 (Transient cerebral ischaemic attacks and related syndromes)",
+true
+],
+"G47": [
+"G47 (Sleep disorders)",
+true
+],
+"G50-G58": [
+"G50-G58 (Nerve, nerve root and plexus disorders)",
+true
+],
+"G60": [
+"G60 (Hereditary and idiopathic neuropathy)",
+true
+],
+"G60-G64": [
+"G60-G64 (Polyneuropathies and other disorders of the peripheral nervous system)",
+true
+],
+"G61": [
+"G61 (Inflammatory polyneuropathy)",
+true
+],
+"G62": [
+"G62 (Other polyneuropathies)",
+true
+],
+"G62.0": [
+"G62.0 (Drug-induced polyneuropathy)",
+false
+],
+"G62.1": [
+"G62.1 (Alcoholic polyneuropathy)",
+false
+],
+"G62.2": [
+"G62.2 (Polyneuropathy due to other toxic agents)",
+false
+],
+"G62.8": [
+"G62.8 (Other specified polyneuropathies)",
+false
+],
+"G62.9": [
+"G62.9 (Polyneuropathy, unspecified)",
+false
+],
+"G64": [
+"G64 (Other disorders of peripheral nervous system)",
+false
+],
+"G70": [
+"G70 (Myasthenia gravis and other myoneural disorders)",
+true
+],
+"G70-G72": [
+"G70-G72 (Diseases of myoneural junction and muscle)",
+true
+],
+"G71": [
+"G71 (Primary disorders of muscles)",
+true
+],
+"G72": [
+"G72 (Other myopathies)",
+true
+],
+"G72.0": [
+"G72.0 (Drug-induced myopathy)",
+false
+],
+"G72.1": [
+"G72.1 (Alcoholic myopathy)",
+false
+],
+"G72.2": [
+"G72.2 (Myopathy due to other toxic agents)",
+false
+],
+"G72.3": [
+"G72.3 (Periodic paralysis)",
+false
+],
+"G72.4": [
+"G72.4 (Inflammatory myopathy, not elsewhere classified)",
+false
+],
+"G72.8": [
+"G72.8 (Other specified myopathies)",
+false
+],
+"G72.9": [
+"G72.9 (Myopathy, unspecified)",
+false
+],
+"G80-G83": [
+"G80-G83 (Cerebral palsy and other paralytic syndromes)",
+true
+],
+"G90-G98": [
+"G90-G98 (Other disorders of the nervous system)",
+true
+],
+"H00-H57": [
+"H00-H57 (Diseases of the eye and adnexa)",
+true
+],
+"H60-H93": [
+"H60-H93 (Diseases of the ear and mastoid process)",
+true
+],
+"I00-I02": [
+"I00-I02 (Acute rheumatic fever)",
+true
+],
+"I00-I99": [
+"I00-I99 (Diseases of the circulatory system)",
+true
+],
+"I05-I09": [
+"I05-I09 (Chronic rheumatic heart diseases)",
+true
+],
+"I10-I15": [
+"I10-I15 (Hypertensive diseases)",
+true
+],
+"I20-I25": [
+"I20-I25 (Ischaemic heart diseases)",
+true
+],
+"I26-I28": [
+"I26-I28 (Pulmonary heart disease and diseases of pulmonary circulation)",
+true
+],
+"I30": [
+"I30 (Acute pericarditis)",
+true
+],
+"I30-I51": [
+"I30-I51 (Other forms of heart disease)",
+true
+],
+"I31": [
+"I31 (Other diseases of pericardium)",
+true
+],
+"I33": [
+"I33 (Acute and subacute endocarditis)",
+true
+],
+"I34": [
+"I34 (Nonrheumatic mitral valve disorders)",
+true
+],
+"I35": [
+"I35 (Nonrheumatic aortic valve disorders)",
+true
+],
+"I36": [
+"I36 (Nonrheumatic tricuspid valve disorders)",
+true
+],
+"I37": [
+"I37 (Pulmonary valve disorders)",
+true
+],
+"I38": [
+"I38 (Endocarditis, valve unspecified)",
+false
+],
+"I40": [
+"I40 (Acute myocarditis)",
+true
+],
+"I42": [
+"I42 (Cardiomyopathy)",
+true
+],
+"I42.0": [
+"I42.0 (Dilated cardiomyopathy)",
+false
+],
+"I42.1": [
+"I42.1 (Obstructive hypertrophic cardiomyopathy)",
+false
+],
+"I42.2": [
+"I42.2 (Other hypertrophic cardiomyopathy)",
+false
+],
+"I42.3": [
+"I42.3 (Endomyocardial (eosinophilic) disease)",
+false
+],
+"I42.4": [
+"I42.4 (Endocardial fibroelastosis)",
+false
+],
+"I42.5": [
+"I42.5 (Other restrictive cardiomyopathy)",
+false
+],
+"I42.6": [
+"I42.6 (Alcoholic cardiomyopathy)",
+false
+],
+"I42.7": [
+"I42.7 (Cardiomyopathy due to drugs and other external agents)",
+false
+],
+"I42.8": [
+"I42.8 (Other cardiomyopathies)",
+false
+],
+"I42.9": [
+"I42.9 (Cardiomyopathy, unspecified)",
+false
+],
+"I44": [
+"I44 (Atrioventricular and left bundle-branch block)",
+true
+],
+"I45": [
+"I45 (Other conduction disorders)",
+true
+],
+"I46": [
+"I46 (Cardiac arrest)",
+true
+],
+"I47": [
+"I47 (Paroxysmal tachycardia)",
+true
+],
+"I48": [
+"I48 (Atrial fibrillation and flutter)",
+false
+],
+"I49": [
+"I49 (Other cardiac arrhythmias)",
+true
+],
+"I50": [
+"I50 (Heart failure)",
+true
+],
+"I51": [
+"I51 (Complications and ill-defined descriptions of heart disease)",
+true
+],
+"I60-I69": [
+"I60-I69 (Cerebrovascular diseases)",
+true
+],
+"I70-I78": [
+"I70-I78 (Diseases of arteries, arterioles and capillaries)",
+true
+],
+"I80-I89": [
+"I80-I89 (Diseases of veins, lymphatic vessels and lymph nodes, not elsewhere classified)",
+true
+],
+"I95": [
+"I95 (Hypotension)",
+true
+],
+"I95-I99": [
+"I95-I99 (Other and unspecified disorders of the circulatory system)",
+true
+],
+"I95.0": [
+"I95.0 (Idiopathic hypotension)",
+false
+],
+"I95.1": [
+"I95.1 (Orthostatic hypotension)",
+false
+],
+"I95.2": [
+"I95.2 (Hypotension due to drugs)",
+false
+],
+"I95.8": [
+"I95.8 (Other hypotension)",
+false
+],
+"I95.9": [
+"I95.9 (Hypotension, unspecified)",
+false
+],
+"I99": [
+"I99 (Other and unspecified disorders of circulatory system)",
+false
+],
+"J00-J06": [
+"J00-J06 (Acute upper respiratory infections)",
+true
+],
+"J00-J98": [
+"J00-J98 (Diseases of the respiratory system)",
+true
+],
+"J09-J18": [
+"J09-J18 (Influenza and pneumonia)",
+true
+],
+"J20-J22": [
+"J20-J22 (Other acute lower respiratory infections)",
+true
+],
+"J30-J39": [
+"J30-J39 (Other diseases of upper respiratory tract)",
+true
+],
+"J40-J47": [
+"J40-J47 (Chronic lower respiratory diseases)",
+true
+],
+"J60": [
+"J60 (Coalworker pneumoconiosis)",
+false
+],
+"J60-J70": [
+"J60-J70 (Lung diseases due to external agents)",
+true
+],
+"J61": [
+"J61 (Pneumoconiosis due to asbestos and other mineral fibres)",
+false
+],
+"J62": [
+"J62 (Pneumoconiosis due to dust containing silica)",
+true
+],
+"J63": [
+"J63 (Pneumoconiosis due to other inorganic dusts)",
+true
+],
+"J64": [
+"J64 (Unspecified pneumoconiosis)",
+false
+],
+"J65": [
+"J65 (Pneumoconiosis associated with tuberculosis)",
+false
+],
+"J66": [
+"J66 (Airway disease due to specific organic dust)",
+true
+],
+"J67": [
+"J67 (Hypersensitivity pneumonitis due to organic dust)",
+true
+],
+"J68": [
+"J68 (Respiratory conditions due to inhalation of chemicals, gases, fumes and vapours)",
+true
+],
+"J69": [
+"J69 (Pneumonitis due to solids and liquids)",
+true
+],
+"J70": [
+"J70 (Respiratory conditions due to other external agents)",
+true
+],
+"J70.0": [
+"J70.0 (Acute pulmonary manifestations due to radiation)",
+false
+],
+"J70.1": [
+"J70.1 (Chronic and other pulmonary manifestations due to radiation)",
+false
+],
+"J70.2": [
+"J70.2 (Acute drug-induced interstitial lung disorders)",
+false
+],
+"J70.3": [
+"J70.3 (Chronic drug-induced interstitial lung disorders)",
+false
+],
+"J70.4": [
+"J70.4 (Drug-induced interstitial lung disorders, unspecified)",
+false
+],
+"J70.8": [
+"J70.8 (Respiratory conditions due to other specified external agents)",
+false
+],
+"J70.9": [
+"J70.9 (Respiratory conditions due to unspecified external agent)",
+false
+],
+"J80-J84": [
+"J80-J84 (Other respiratory diseases principally affecting the interstitium)",
+true
+],
+"J85-J86": [
+"J85-J86 (Suppurative and necrotic conditions of lower respiratory tract)",
+true
+],
+"J90-J94": [
+"J90-J94 (Other diseases of pleura)",
+true
+],
+"J96-J98": [
+"J96-J98 (Other diseases of the respiratory system)",
+true
+],
+"K00-K14": [
+"K00-K14 (Diseases of oral cavity, salivary glands and jaws)",
+true
+],
+"K00-K92": [
+"K00-K92 (Diseases of the digestive system)",
+true
+],
+"K20": [
+"K20 (Oesophagitis)",
+false
+],
+"K20-K31": [
+"K20-K31 (Diseases of oesophagus, stomach and duodenum)",
+true
+],
+"K21": [
+"K21 (Gastro-oesophageal reflux disease)",
+true
+],
+"K22": [
+"K22 (Other diseases of oesophagus)",
+true
+],
+"K25": [
+"K25 (Gastric ulcer)",
+true
+],
+"K26": [
+"K26 (Duodenal ulcer)",
+true
+],
+"K27": [
+"K27 (Peptic ulcer, site unspecified)",
+true
+],
+"K28": [
+"K28 (Gastrojejunal ulcer)",
+true
+],
+"K29": [
+"K29 (Gastritis and duodenitis)",
+true
+],
+"K29.0": [
+"K29.0 (Acute haemorrhagic gastritis)",
+false
+],
+"K29.1": [
+"K29.1 (Other acute gastritis)",
+false
+],
+"K29.2": [
+"K29.2 (Alcoholic gastritis)",
+false
+],
+"K29.3": [
+"K29.3 (Chronic superficial gastritis)",
+false
+],
+"K29.4": [
+"K29.4 (Chronic atrophic gastritis)",
+false
+],
+"K29.5": [
+"K29.5 (Chronic gastritis, unspecified)",
+false
+],
+"K29.6": [
+"K29.6 (Other gastritis)",
+false
+],
+"K29.7": [
+"K29.7 (Gastritis, unspecified)",
+false
+],
+"K29.8": [
+"K29.8 (Duodenitis)",
+false
+],
+"K29.9": [
+"K29.9 (Gastroduodenitis, unspecified)",
+false
+],
+"K30": [
+"K30 (Dyspepsia)",
+false
+],
+"K31": [
+"K31 (Other diseases of stomach and duodenum)",
+true
+],
+"K35-K38": [
+"K35-K38 (Diseases of appendix)",
+true
+],
+"K40-K46": [
+"K40-K46 (Hernia)",
+true
+],
+"K50-K52": [
+"K50-K52 (Noninfective enteritis and colitis)",
+true
+],
+"K55-K63": [
+"K55-K63 (Other diseases of intestines)",
+true
+],
+"K65-K66": [
+"K65-K66 (Diseases of peritoneum)",
+true
+],
+"K70": [
+"K70 (Alcoholic liver disease)",
+true
+],
+"K70-K76": [
+"K70-K76 (Diseases of liver)",
+true
+],
+"K71": [
+"K71 (Toxic liver disease)",
+true
+],
+"K72": [
+"K72 (Hepatic failure, not elsewhere classified)",
+true
+],
+"K73": [
+"K73 (Chronic hepatitis, not elsewhere classified)",
+true
+],
+"K74": [
+"K74 (Fibrosis and cirrhosis of liver)",
+true
+],
+"K74.0": [
+"K74.0 (Hepatic fibrosis)",
+false
+],
+"K74.1": [
+"K74.1 (Hepatic sclerosis)",
+false
+],
+"K74.2": [
+"K74.2 (Hepatic fibrosis with hepatic sclerosis)",
+false
+],
+"K74.3": [
+"K74.3 (Primary biliary cirrhosis)",
+false
+],
+"K74.4": [
+"K74.4 (Secondary biliary cirrhosis)",
+false
+],
+"K74.5": [
+"K74.5 (Biliary cirrhosis, unspecified)",
+false
+],
+"K74.6": [
+"K74.6 (Other and unspecified cirrhosis of liver)",
+false
+],
+"K75": [
+"K75 (Other inflammatory liver diseases)",
+true
+],
+"K76": [
+"K76 (Other diseases of liver)",
+true
+],
+"K80": [
+"K80 (Cholelithiasis)",
+true
+],
+"K80-K86": [
+"K80-K86 (Disorders of gallbladder, biliary tract and pancreas)",
+true
+],
+"K81": [
+"K81 (Cholecystitis)",
+true
+],
+"K82": [
+"K82 (Other diseases of gallbladder)",
+true
+],
+"K83": [
+"K83 (Other diseases of biliary tract)",
+true
+],
+"K85": [
+"K85 (Acute pancreatitis)",
+true
+],
+"K85.0": [
+"K85.0 (Idiopathic acute pancreatitis)",
+false
+],
+"K85.1": [
+"K85.1 (Biliary acute pancreatitis)",
+false
+],
+"K85.2": [
+"K85.2 (Alcohol-induced acute pancreatitis)",
+false
+],
+"K85.3": [
+"K85.3 (Drug-induced acute pancreatitis)",
+false
+],
+"K85.8": [
+"K85.8 (Other acute pancreatitis)",
+false
+],
+"K85.9": [
+"K85.9 (Acute pancreatitis, unspecified)",
+false
+],
+"K86": [
+"K86 (Other diseases of pancreas)",
+true
+],
+"K86.0": [
+"K86.0 (Alcohol-induced chronic pancreatitis)",
+false
+],
+"K86.1": [
+"K86.1 (Other chronic pancreatitis)",
+false
+],
+"K86.2": [
+"K86.2 (Cyst of pancreas)",
+false
+],
+"K86.3": [
+"K86.3 (Pseudocyst of pancreas)",
+false
+],
+"K86.8": [
+"K86.8 (Other specified diseases of pancreas)",
+false
+],
+"K86.9": [
+"K86.9 (Disease of pancreas, unspecified)",
+false
+],
+"K90-K92": [
+"K90-K92 (Other diseases of the digestive system)",
+true
+],
+"L00-L08": [
+"L00-L08 (Infections of the skin and subcutaneous tissue)",
+true
+],
+"L00-L98": [
+"L00-L98 (Diseases of the skin and subcutaneous tissue)",
+true
+],
+"L10": [
+"L10 (Pemphigus)",
+true
+],
+"L10-L13": [
+"L10-L13 (Bullous disorders)",
+true
+],
+"L10.0": [
+"L10.0 (Pemphigus vulgaris)",
+false
+],
+"L10.1": [
+"L10.1 (Pemphigus vegetans)",
+false
+],
+"L10.2": [
+"L10.2 (Pemphigus foliaceus)",
+false
+],
+"L10.3": [
+"L10.3 (Brazilian pemphigus [fogo selvagem])",
+false
+],
+"L10.4": [
+"L10.4 (Pemphigus erythematosus)",
+false
+],
+"L10.5": [
+"L10.5 (Drug-induced pemphigus)",
+false
+],
+"L10.8": [
+"L10.8 (Other pemphigus)",
+false
+],
+"L10.9": [
+"L10.9 (Pemphigus, unspecified)",
+false
+],
+"L11": [
+"L11 (Other acantholytic disorders)",
+true
+],
+"L12": [
+"L12 (Pemphigoid)",
+true
+],
+"L13": [
+"L13 (Other bullous disorders)",
+true
+],
+"L20": [
+"L20 (Atopic dermatitis)",
+true
+],
+"L20-L30": [
+"L20-L30 (Dermatitis and eczema)",
+true
+],
+"L21": [
+"L21 (Seborrhoeic dermatitis)",
+true
+],
+"L22": [
+"L22 (Diaper [napkin] dermatitis)",
+false
+],
+"L23": [
+"L23 (Allergic contact dermatitis)",
+true
+],
+"L24": [
+"L24 (Irritant contact dermatitis)",
+true
+],
+"L25": [
+"L25 (Unspecified contact dermatitis)",
+true
+],
+"L26": [
+"L26 (Exfoliative dermatitis)",
+false
+],
+"L27": [
+"L27 (Dermatitis due to substances taken internally)",
+true
+],
+"L27.0": [
+"L27.0 (Generalized skin eruption due to drugs and medicaments)",
+false
+],
+"L27.1": [
+"L27.1 (Localized skin eruption due to drugs and medicaments)",
+false
+],
+"L27.2": [
+"L27.2 (Dermatitis due to ingested food)",
+false
+],
+"L27.8": [
+"L27.8 (Dermatitis due to other substances taken internally)",
+false
+],
+"L27.9": [
+"L27.9 (Dermatitis due to unspecified substance taken internally)",
+false
+],
+"L28": [
+"L28 (Lichen simplex chronicus and prurigo)",
+true
+],
+"L29": [
+"L29 (Pruritus)",
+true
+],
+"L30": [
+"L30 (Other dermatitis)",
+true
+],
+"L40-L44": [
+"L40-L44 (Papulosquamous disorders)",
+true
+],
+"L50-L53": [
+"L50-L53 (Urticaria and erythema)",
+true
+],
+"L55-L59": [
+"L55-L59 (Radiation-related disorders of the skin and subcutaneous tissue)",
+true
+],
+"L60-L75": [
+"L60-L75 (Disorders of skin appendages)",
+true
+],
+"L80-L98": [
+"L80-L98 (Other disorders of the skin and subcutaneous tissue)",
+true
+],
+"M00-M02": [
+"M00-M02 (Infectious arthropathies)",
+true
+],
+"M00-M25": [
+"M00-M25 (Arthropathies)",
+true
+],
+"M00-M99": [
+"M00-M99 (Diseases of the musculoskeletal system and connective tissue)",
+true
+],
+"M05": [
+"M05 (Seropositive rheumatoid arthritis)",
+true
+],
+"M05-M13": [
+"M05-M13 (Inflammatory polyarthropathies)",
+true
+],
+"M06": [
+"M06 (Other rheumatoid arthritis)",
+true
+],
+"M08": [
+"M08 (Juvenile arthritis)",
+true
+],
+"M10": [
+"M10 (Gout)",
+true
+],
+"M10.0": [
+"M10.0 (Idiopathic gout)",
+false
+],
+"M10.1": [
+"M10.1 (Lead-induced gout)",
+false
+],
+"M10.2": [
+"M10.2 (Drug-induced gout)",
+false
+],
+"M10.3": [
+"M10.3 (Gout due to impairment of renal function)",
+false
+],
+"M10.4": [
+"M10.4 (Other secondary gout)",
+false
+],
+"M10.9": [
+"M10.9 (Gout, unspecified)",
+false
+],
+"M11": [
+"M11 (Other crystal arthropathies)",
+true
+],
+"M12": [
+"M12 (Other specific arthropathies)",
+true
+],
+"M13": [
+"M13 (Other arthritis)",
+true
+],
+"M15-M19": [
+"M15-M19 (Arthrosis)",
+true
+],
+"M20-M25": [
+"M20-M25 (Other joint disorders)",
+true
+],
+"M30": [
+"M30 (Polyarteritis nodosa and related conditions)",
+true
+],
+"M30-M35": [
+"M30-M35 (Systemic connective tissue disorders)",
+true
+],
+"M31": [
+"M31 (Other necrotizing vasculopathies)",
+true
+],
+"M32": [
+"M32 (Systemic lupus erythematosus)",
+true
+],
+"M32.0": [
+"M32.0 (Drug-induced systemic lupus erythematosus)",
+false
+],
+"M32.1": [
+"M32.1\u2020 (Systemic lupus erythematosus with organ or system involvement)",
+false
+],
+"M32.8": [
+"M32.8 (Other forms of systemic lupus erythematosus)",
+false
+],
+"M32.9": [
+"M32.9 (Systemic lupus erythematosus, unspecified)",
+false
+],
+"M33": [
+"M33 (Dermatopolymyositis)",
+true
+],
+"M34": [
+"M34 (Systemic sclerosis)",
+true
+],
+"M35": [
+"M35 (Other systemic involvement of connective tissue)",
+true
+],
+"M40-M54": [
+"M40-M54 (Dorsopathies)",
+true
+],
+"M60-M79": [
+"M60-M79 (Soft tissue disorders)",
+true
+],
+"M80": [
+"M80 (Osteoporosis with pathological fracture)",
+true
+],
+"M80-M85": [
+"M80-M85 (Disorders of bone density and structure)",
+true
+],
+"M80-M94": [
+"M80-M94 (Osteopathies and chondropathies)",
+true
+],
+"M80.0": [
+"M80.0 (Postmenopausal osteoporosis with pathological fracture)",
+false
+],
+"M80.1": [
+"M80.1 (Postoophorectomy osteoporosis with pathological fracture)",
+false
+],
+"M80.2": [
+"M80.2 (Osteoporosis of disuse with pathological fracture)",
+false
+],
+"M80.3": [
+"M80.3 (Postsurgical malabsorption osteoporosis with pathological fracture)",
+false
+],
+"M80.4": [
+"M80.4 (Drug-induced osteoporosis with pathological fracture)",
+false
+],
+"M80.5": [
+"M80.5 (Idiopathic osteoporosis with pathological fracture)",
+false
+],
+"M80.8": [
+"M80.8 (Other osteoporosis with pathological fracture)",
+false
+],
+"M80.9": [
+"M80.9 (Unspecified osteoporosis with pathological fracture)",
+false
+],
+"M81": [
+"M81 (Osteoporosis without pathological fracture)",
+true
+],
+"M81.0": [
+"M81.0 (Postmenopausal osteoporosis)",
+false
+],
+"M81.1": [
+"M81.1 (Postoophorectomy osteoporosis)",
+false
+],
+"M81.2": [
+"M81.2 (Osteoporosis of disuse)",
+false
+],
+"M81.3": [
+"M81.3 (Postsurgical malabsorption osteoporosis)",
+false
+],
+"M81.4": [
+"M81.4 (Drug-induced osteoporosis)",
+false
+],
+"M81.5": [
+"M81.5 (Idiopathic osteoporosis)",
+false
+],
+"M81.6": [
+"M81.6 (Localized osteoporosis [Lequesne])",
+false
+],
+"M81.8": [
+"M81.8 (Other osteoporosis)",
+false
+],
+"M81.9": [
+"M81.9 (Osteoporosis, unspecified)",
+false
+],
+"M83": [
+"M83 (Adult osteomalacia)",
+true
+],
+"M83.0": [
+"M83.0 (Puerperal osteomalacia)",
+false
+],
+"M83.1": [
+"M83.1 (Senile osteomalacia)",
+false
+],
+"M83.2": [
+"M83.2 (Adult osteomalacia due to malabsorption)",
+false
+],
+"M83.3": [
+"M83.3 (Adult osteomalacia due to malnutrition)",
+false
+],
+"M83.4": [
+"M83.4 (Aluminium bone disease)",
+false
+],
+"M83.5": [
+"M83.5 (Other drug-induced osteomalacia in adults)",
+false
+],
+"M83.8": [
+"M83.8 (Other adult osteomalacia)",
+false
+],
+"M83.9": [
+"M83.9 (Adult osteomalacia, unspecified)",
+false
+],
+"M84": [
+"M84 (Disorders of continuity of bone)",
+true
+],
+"M85": [
+"M85 (Other disorders of bone density and structure)",
+true
+],
+"M86": [
+"M86 (Osteomyelitis)",
+true
+],
+"M86-M89": [
+"M86-M89 (Other osteopathies)",
+true
+],
+"M87": [
+"M87 (Osteonecrosis)",
+true
+],
+"M87.0": [
+"M87.0 (Idiopathic aseptic necrosis of bone)",
+false
+],
+"M87.1": [
+"M87.1 (Osteonecrosis due to drugs)",
+false
+],
+"M87.2": [
+"M87.2 (Osteonecrosis due to previous trauma)",
+false
+],
+"M87.3": [
+"M87.3 (Other secondary osteonecrosis)",
+false
+],
+"M87.8": [
+"M87.8 (Other osteonecrosis)",
+false
+],
+"M87.9": [
+"M87.9 (Osteonecrosis, unspecified)",
+false
+],
+"M88": [
+"M88 (Paget disease of bone [osteitis deformans])",
+true
+],
+"M89": [
+"M89 (Other disorders of bone)",
+true
+],
+"M91-M94": [
+"M91-M94 (Chondropathies)",
+true
+],
+"M95-M99": [
+"M95-M99 (Other disorders of the musculoskeletal system and connective tissue)",
+true
+],
+"N00-N98": [
+"N00-N98 (Diseases of the genitourinary system)",
+true
+],
+"O00-O07": [
+"O00-O07 (Pregnancy with abortive outcome)",
+true
+],
+"O00-O99": [
+"O00-O99 (Pregnancy, childbirth and the puerperium)",
+true
+],
+"O10-O16": [
+"O10-O16 (Oedema, proteinuria and hypertensive disorders in pregnancy, childbirth and the puerperium)",
+true
+],
+"O20-O29": [
+"O20-O29 (Other maternal disorders predominantly related to pregnancy)",
+true
+],
+"O30": [
+"O30 (Multiple gestation)",
+true
+],
+"O30-O48": [
+"O30-O48 (Maternal care related to the fetus and amniotic cavity and possible delivery problems)",
+true
+],
+"O31": [
+"O31 (Complications specific to multiple gestation)",
+true
+],
+"O32": [
+"O32 (Maternal care for known or suspected malpresentation of fetus)",
+true
+],
+"O33": [
+"O33 (Maternal care for known or suspected disproportion)",
+true
+],
+"O34": [
+"O34 (Maternal care for known or suspected abnormality of pelvic organs)",
+true
+],
+"O35": [
+"O35 (Maternal care for known or suspected fetal abnormality and damage)",
+true
+],
+"O35.0": [
+"O35.0 (Maternal care for (suspected) central nervous system malformation in fetus)",
+false
+],
+"O35.1": [
+"O35.1 (Maternal care for (suspected) chromosomal abnormality in fetus)",
+false
+],
+"O35.2": [
+"O35.2 (Maternal care for (suspected) hereditary disease in fetus)",
+false
+],
+"O35.3": [
+"O35.3 (Maternal care for (suspected) damage to fetus from viral disease in mother)",
+false
+],
+"O35.4": [
+"O35.4 (Maternal care for (suspected) damage to fetus from alcohol)",
+false
+],
+"O35.5": [
+"O35.5 (Maternal care for (suspected) damage to fetus by drugs)",
+false
+],
+"O35.6": [
+"O35.6 (Maternal care for (suspected) damage to fetus by radiation)",
+false
+],
+"O35.7": [
+"O35.7 (Maternal care for (suspected) damage to fetus by other medical procedures)",
+false
+],
+"O35.8": [
+"O35.8 (Maternal care for other (suspected) fetal abnormality and damage)",
+false
+],
+"O35.9": [
+"O35.9 (Maternal care for (suspected) fetal abnormality and damage, unspecified)",
+false
+],
+"O36": [
+"O36 (Maternal care for other known or suspected fetal problems)",
+true
+],
+"O40": [
+"O40 (Polyhydramnios)",
+false
+],
+"O41": [
+"O41 (Other disorders of amniotic fluid and membranes)",
+true
+],
+"O42": [
+"O42 (Premature rupture of membranes)",
+true
+],
+"O43": [
+"O43 (Placental disorders)",
+true
+],
+"O44": [
+"O44 (Placenta praevia)",
+true
+],
+"O45": [
+"O45 (Premature separation of placenta [abruptio placentae])",
+true
+],
+"O46": [
+"O46 (Antepartum haemorrhage, not elsewhere classified)",
+true
+],
+"O47": [
+"O47 (False labour)",
+true
+],
+"O48": [
+"O48 (Prolonged pregnancy)",
+false
+],
+"O60-O75": [
+"O60-O75 (Complications of labour and delivery)",
+true
+],
+"O85-O92": [
+"O85-O92 (Complications predominantly related to the puerperium)",
+true
+],
+"O95-O99": [
+"O95-O99 (Other obstetric conditions, not elsewhere classified)",
+true
+],
+"P00": [
+"P00 (Newborn affected by maternal conditions that may be unrelated to present pregnancy)",
+true
+],
+"P00-P04": [
+"P00-P04 (Newborn affected by maternal factors and by complications of pregnancy, labour and delivery)",
+true
+],
+"P00-P96": [
+"P00-P96 (Certain conditions originating in the perinatal period)",
+true
+],
+"P01": [
+"P01 (Newborn affected by maternal complications of pregnancy)",
+true
+],
+"P02": [
+"P02 (Newborn affected by complications of placenta, cord and membranes)",
+true
+],
+"P03": [
+"P03 (Newborn affected by other complications of labour and delivery)",
+true
+],
+"P04": [
+"P04 (Newborn affected by noxious influences transmitted via placenta or breast milk)",
+true
+],
+"P04.0": [
+"P04.0 (Newborn affected by maternal anaesthesia and analgesia in pregnancy, labour and delivery)",
+false
+],
+"P04.1": [
+"P04.1 (Newborn affected by other maternal medication)",
+false
+],
+"P04.2": [
+"P04.2 (Newborn affected by maternal use of tobacco)",
+false
+],
+"P04.3": [
+"P04.3 (Newborn affected by maternal use of alcohol)",
+false
+],
+"P04.4": [
+"P04.4 (Newborn affected by maternal use of drugs of addiction)",
+false
+],
+"P04.5": [
+"P04.5 (Newborn affected by maternal use of nutritional chemical substances)",
+false
+],
+"P04.6": [
+"P04.6 (Newborn affected by maternal exposure to environmental chemical substances)",
+false
+],
+"P04.8": [
+"P04.8 (Newborn affected by other maternal noxious influences)",
+false
+],
+"P04.9": [
+"P04.9 (Newborn affected by maternal noxious influence, unspecified)",
+false
+],
+"P05-P08": [
+"P05-P08 (Disorders related to length of gestation and fetal growth)",
+true
+],
+"P10-P15": [
+"P10-P15 (Birth trauma)",
+true
+],
+"P20-P29": [
+"P20-P29 (Respiratory and cardiovascular disorders specific to the perinatal period)",
+true
+],
+"P35-P39": [
+"P35-P39 (Infections specific to the perinatal period)",
+true
+],
+"P50-P61": [
+"P50-P61 (Haemorrhagic and haematological disorders of newborn)",
+true
+],
+"P70-P74": [
+"P70-P74 (Transitory endocrine and metabolic disorders specific to newborn)",
+true
+],
+"P76-P78": [
+"P76-P78 (Digestive system disorders of newborn)",
+true
+],
+"P80-P83": [
+"P80-P83 (Conditions involving the integument and temperature regulation of newborn)",
+true
+],
+"P90-P96": [
+"P90-P96 (Other disorders originating in the perinatal period)",
+true
+],
+"Q00-Q07": [
+"Q00-Q07 (Congenital malformations of the nervous system)",
+true
+],
+"Q00-Q99": [
+"Q00-Q99 (Congenital malformations, deformations and chromosomal abnormalities)",
+true
+],
+"Q10-Q18": [
+"Q10-Q18 (Congenital malformations of eye, ear, face and neck)",
+true
+],
+"Q20-Q28": [
+"Q20-Q28 (Congenital malformations of the circulatory system)",
+true
+],
+"Q30-Q34": [
+"Q30-Q34 (Congenital malformations of the respiratory system)",
+true
+],
+"Q35-Q37": [
+"Q35-Q37 (Cleft lip and cleft palate)",
+true
+],
+"Q38-Q45": [
+"Q38-Q45 (Other congenital malformations of the digestive system)",
+true
+],
+"Q50-Q56": [
+"Q50-Q56 (Congenital malformations of genital organs)",
+true
+],
+"Q60-Q64": [
+"Q60-Q64 (Congenital malformations of the urinary system)",
+true
+],
+"Q65-Q79": [
+"Q65-Q79 (Congenital malformations and deformations of the musculoskeletal system)",
+true
+],
+"Q80": [
+"Q80 (Congenital ichthyosis)",
+true
+],
+"Q80-Q89": [
+"Q80-Q89 (Other congenital malformations)",
+true
+],
+"Q81": [
+"Q81 (Epidermolysis bullosa)",
+true
+],
+"Q82": [
+"Q82 (Other congenital malformations of skin)",
+true
+],
+"Q83": [
+"Q83 (Congenital malformations of breast)",
+true
+],
+"Q84": [
+"Q84 (Other congenital malformations of integument)",
+true
+],
+"Q85": [
+"Q85 (Phakomatoses, not elsewhere classified)",
+true
+],
+"Q86": [
+"Q86 (Congenital malformation syndromes due to known exogenous causes, not elsewhere classified)",
+true
+],
+"Q86.0": [
+"Q86.0 (Fetal alcohol syndrome (dysmorphic))",
+false
+],
+"Q86.1": [
+"Q86.1 (Fetal hydantoin syndrome)",
+false
+],
+"Q86.2": [
+"Q86.2 (Dysmorphism due to warfarin)",
+false
+],
+"Q86.8": [
+"Q86.8 (Other congenital malformation syndromes due to known exogenous causes)",
+false
+],
+"Q87": [
+"Q87 (Other specified congenital malformation syndromes affecting multiple systems)",
+true
+],
+"Q89": [
+"Q89 (Other congenital malformations, not elsewhere classified)",
+true
+],
+"Q90-Q99": [
+"Q90-Q99 (Chromosomal abnormalities, not elsewhere classified)",
+true
+],
+"R00-R09": [
+"R00-R09 (Symptoms and signs involving the circulatory and respiratory systems)",
+true
+],
+"R00-R99": [
+"R00-R99 (Symptoms, signs and abnormal clinical and laboratory findings, not elsewhere classified)",
+true
+],
+"R10-R19": [
+"R10-R19 (Symptoms and signs involving the digestive system and abdomen)",
+true
+],
+"R20-R23": [
+"R20-R23 (Symptoms and signs involving the skin and subcutaneous tissue)",
+true
+],
+"R25-R29": [
+"R25-R29 (Symptoms and signs involving the nervous and musculoskeletal systems)",
+true
+],
+"R30-R39": [
+"R30-R39 (Symptoms and signs involving the urinary system)",
+true
+],
+"R40-R46": [
+"R40-R46 (Symptoms and signs involving cognition, perception, emotional state and behaviour)",
+true
+],
+"R47-R49": [
+"R47-R49 (Symptoms and signs involving speech and voice)",
+true
+],
+"R50": [
+"R50 (Fever of unknown origin)",
+true
+],
+"R50-R68": [
+"R50-R68 (General symptoms and signs)",
+true
+],
+"R50.0": [
+"R50.0 (Fever with chills)",
+false
+],
+"R50.1": [
+"R50.1 (Persistent fever)",
+false
+],
+"R50.2": [
+"R50.2 (Drug-induced fever)",
+false
+],
+"R50.8": [
+"R50.8 (Other specified fever)",
+false
+],
+"R50.9": [
+"R50.9 (Fever, unspecified)",
+false
+],
+"R51": [
+"R51 (Headache)",
+false
+],
+"R52": [
+"R52 (Pain, not elsewhere classified)",
+true
+],
+"R53": [
+"R53 (Malaise and fatigue)",
+false
+],
+"R54": [
+"R54 (Senility)",
+false
+],
+"R55": [
+"R55 (Syncope and collapse)",
+false
+],
+"R56": [
+"R56 (Convulsions, not elsewhere classified)",
+true
+],
+"R57": [
+"R57 (Shock, not elsewhere classified)",
+true
+],
+"R58": [
+"R58 (Haemorrhage, not elsewhere classified)",
+false
+],
+"R59": [
+"R59 (Enlarged lymph nodes)",
+true
+],
+"R60": [
+"R60 (Oedema, not elsewhere classified)",
+true
+],
+"R61": [
+"R61 (Hyperhidrosis)",
+true
+],
+"R62": [
+"R62 (Lack of expected normal physiological development)",
+true
+],
+"R63": [
+"R63 (Symptoms and signs concerning food and fluid intake)",
+true
+],
+"R64": [
+"R64 (Cachexia)",
+false
+],
+"R68": [
+"R68 (Other general symptoms and signs)",
+true
+],
+"R70": [
+"R70 (Elevated erythrocyte sedimentation rate and abnormality of plasma viscosity)",
+true
+],
+"R70-R79": [
+"R70-R79 (Abnormal findings on examination of blood, without diagnosis)",
+true
+],
+"R71": [
+"R71 (Abnormality of red blood cells)",
+false
+],
+"R72": [
+"R72 (Abnormality of white blood cells, not elsewhere classified)",
+false
+],
+"R73": [
+"R73 (Elevated blood glucose level)",
+true
+],
+"R74": [
+"R74 (Abnormal serum enzyme levels)",
+true
+],
+"R75": [
+"R75 (Laboratory evidence of human immunodeficiency virus [HIV])",
+false
+],
+"R76": [
+"R76 (Other abnormal immunological findings in serum)",
+true
+],
+"R77": [
+"R77 (Other abnormalities of plasma proteins)",
+true
+],
+"R78": [
+"R78 (Findings of drugs and other substances, not normally found in blood)",
+true
+],
+"R78.0": [
+"R78.0 (Finding of alcohol in blood)",
+false
+],
+"R78.1": [
+"R78.1 (Finding of opiate drug in blood)",
+false
+],
+"R78.2": [
+"R78.2 (Finding of cocaine in blood)",
+false
+],
+"R78.3": [
+"R78.3 (Finding of hallucinogen in blood)",
+false
+],
+"R78.4": [
+"R78.4 (Finding of other drugs of addictive potential in blood)",
+false
+],
+"R78.5": [
+"R78.5 (Finding of psychotropic drug in blood)",
+false
+],
+"R78.6": [
+"R78.6 (Finding of steroid agent in blood)",
+false
+],
+"R78.7": [
+"R78.7 (Finding of abnormal level of heavy metals in blood)",
+false
+],
+"R78.8": [
+"R78.8 (Finding of other specified substances, not normally found in blood)",
+false
+],
+"R78.9": [
+"R78.9 (Finding of unspecified substance, not normally found in blood)",
+false
+],
+"R79": [
+"R79 (Other abnormal findings of blood chemistry)",
+true
+],
+"R80-R82": [
+"R80-R82 (Abnormal findings on examination of urine, without diagnosis)",
+true
+],
+"R83-R89": [
+"R83-R89 (Abnormal findings on examination of other body fluids, substances and tissues, without diagnosis)",
+true
+],
+"R90-R94": [
+"R90-R94 (Abnormal findings on diagnostic imaging and in function studies, without diagnosis)",
+true
+],
+"R95-R99": [
+"R95-R99 (Ill-defined and unknown causes of mortality)",
+true
+],
+"U00-U99": [
+"U00-U99 (Codes for special purposes)",
+true
+],
+"V01-V99": [
+"V01-V99 (Transport accidents)",
+true
+],
+"V01-Y89": [
+"V01-Y89 (External causes of morbidity and mortality)",
+true
+],
+"W00-W19": [
+"W00-W19 (Falls)",
+true
+],
+"W00-X59": [
+"W00-X59 (Other external causes of accidental injury)",
+true
+],
+"W20-W49": [
+"W20-W49 (Exposure to inanimate mechanical forces)",
+true
+],
+"W50-W64": [
+"W50-W64 (Exposure to animate mechanical forces)",
+true
+],
+"W65-W74": [
+"W65-W74 (Accidental drowning and submersion)",
+true
+],
+"W75-W84": [
+"W75-W84 (Other accidental threats to breathing)",
+true
+],
+"W85-W99": [
+"W85-W99 (Exposure to electric current, radiation and extreme ambient air temperature and pressure)",
+true
+],
+"X00-X09": [
+"X00-X09 (Exposure to smoke, fire and flames)",
+true
+],
+"X10-X19": [
+"X10-X19 (Contact with heat and hot substances)",
+true
+],
+"X20-X29": [
+"X20-X29 (Contact with venomous animals and plants)",
+true
+],
+"X30-X39": [
+"X30-X39 (Exposure to forces of nature)",
+true
+],
+"X40": [
+"X40 (Accidental poisoning by and exposure to nonopioid analgesics, antipyretics and antirheumatics)",
+false
+],
+"X40-X49": [
+"X40-X49 (Accidental poisoning by and exposure to noxious substances)",
+true
+],
+"X41": [
+"X41 (Accidental poisoning by and exposure to antiepileptic, sedative-hypnotic, antiparkinsonism and psychotropic drugs, not elsewhere classified)",
+false
+],
+"X42": [
+"X42 (Accidental poisoning by and exposure to narcotics and psychodysleptics [hallucinogens], not elsewhere classified)",
+false
+],
+"X43": [
+"X43 (Accidental poisoning by and exposure to other drugs acting on the autonomic nervous system)",
+false
+],
+"X44": [
+"X44 (Accidental poisoning by and exposure to other and unspecified drugs, medicaments and biological substances)",
+false
+],
+"X45": [
+"X45 (Accidental poisoning by and exposure to alcohol)",
+false
+],
+"X46": [
+"X46 (Accidental poisoning by and exposure to organic solvents and halogenated hydrocarbons and their vapours)",
+false
+],
+"X47": [
+"X47 (Accidental poisoning by and exposure to other gases and vapours)",
+false
+],
+"X48": [
+"X48 (Accidental poisoning by and exposure to pesticides)",
+false
+],
+"X49": [
+"X49 (Accidental poisoning by and exposure to other and unspecified chemicals and noxious substances)",
+false
+],
+"X50-X57": [
+"X50-X57 (Overexertion, travel and privation)",
+true
+],
+"X58-X59": [
+"X58-X59 (Accidental exposure to other and unspecified factors)",
+true
+],
+"X60": [
+"X60 (Intentional self-poisoning by and exposure to nonopioid analgesics, antipyretics and antirheumatics)",
+false
+],
+"X60-X84": [
+"X60-X84 (Intentional self-harm)",
+true
+],
+"X61": [
+"X61 (Intentional self-poisoning by and exposure to antiepileptic, sedative-hypnotic, antiparkinsonism and psychotropic drugs, not elsewhere classified)",
+false
+],
+"X62": [
+"X62 (Intentional self-poisoning by and exposure to narcotics and psychodysleptics [hallucinogens], not elsewhere classified)",
+false
+],
+"X63": [
+"X63 (Intentional self-poisoning by and exposure to other drugs acting on the autonomic nervous system)",
+false
+],
+"X64": [
+"X64 (Intentional self-poisoning by and exposure to other and unspecified drugs, medicaments and biological substances)",
+false
+],
+"X65": [
+"X65 (Intentional self-poisoning by and exposure to alcohol)",
+false
+],
+"X66": [
+"X66 (Intentional self-poisoning by and exposure to organic solvents and halogenated hydrocarbons and their vapours)",
+false
+],
+"X67": [
+"X67 (Intentional self-poisoning by and exposure to other gases and vapours)",
+false
+],
+"X68": [
+"X68 (Intentional self-poisoning by and exposure to pesticides)",
+false
+],
+"X69": [
+"X69 (Intentional self-poisoning by and exposure to other and unspecified chemicals and noxious substances)",
+false
+],
+"X70": [
+"X70 (Intentional self-harm by hanging, strangulation and suffocation)",
+false
+],
+"X71": [
+"X71 (Intentional self-harm by drowning and submersion)",
+false
+],
+"X72": [
+"X72 (Intentional self-harm by handgun discharge)",
+false
+],
+"X73": [
+"X73 (Intentional self-harm by rifle, shotgun and larger firearm discharge)",
+false
+],
+"X74": [
+"X74 (Intentional self-harm by other and unspecified firearm discharge)",
+false
+],
+"X75": [
+"X75 (Intentional self-harm by explosive material)",
+false
+],
+"X76": [
+"X76 (Intentional self-harm by smoke, fire and flames)",
+false
+],
+"X77": [
+"X77 (Intentional self-harm by steam, hot vapours and hot objects)",
+false
+],
+"X78": [
+"X78 (Intentional self-harm by sharp object)",
+false
+],
+"X79": [
+"X79 (Intentional self-harm by blunt object)",
+false
+],
+"X80": [
+"X80 (Intentional self-harm by jumping from a high place)",
+false
+],
+"X81": [
+"X81 (Intentional self-harm by jumping or lying before moving object)",
+false
+],
+"X82": [
+"X82 (Intentional self-harm by crashing of motor vehicle)",
+false
+],
+"X83": [
+"X83 (Intentional self-harm by other specified means)",
+false
+],
+"X84": [
+"X84 (Intentional self-harm by unspecified means)",
+false
+],
+"X85": [
+"X85 (Assault by drugs, medicaments and biological substances)",
+false
+],
+"X85-Y09": [
+"X85-Y09 (Assault)",
+true
+],
+"X86": [
+"X86 (Assault by corrosive substance)",
+false
+],
+"X87": [
+"X87 (Assault by pesticides)",
+false
+],
+"X88": [
+"X88 (Assault by gases and vapours)",
+false
+],
+"X89": [
+"X89 (Assault by other specified chemicals and noxious substances)",
+false
+],
+"X90": [
+"X90 (Assault by unspecified chemical or noxious substance)",
+false
+],
+"X91": [
+"X91 (Assault by hanging, strangulation and suffocation)",
+false
+],
+"X92": [
+"X92 (Assault by drowning and submersion)",
+false
+],
+"X93": [
+"X93 (Assault by handgun discharge)",
+false
+],
+"X94": [
+"X94 (Assault by rifle, shotgun and larger firearm discharge)",
+false
+],
+"X95": [
+"X95 (Assault by other and unspecified firearm discharge)",
+false
+],
+"X96": [
+"X96 (Assault by explosive material)",
+false
+],
+"X97": [
+"X97 (Assault by smoke, fire and flames)",
+false
+],
+"X98": [
+"X98 (Assault by steam, hot vapours and hot objects)",
+false
+],
+"X99": [
+"X99 (Assault by sharp object)",
+false
+],
+"Y00": [
+"Y00 (Assault by blunt object)",
+false
+],
+"Y01": [
+"Y01 (Assault by pushing from high place)",
+false
+],
+"Y02": [
+"Y02 (Assault by pushing or placing victim before moving object)",
+false
+],
+"Y03": [
+"Y03 (Assault by crashing of motor vehicle)",
+false
+],
+"Y04": [
+"Y04 (Assault by bodily force)",
+false
+],
+"Y05": [
+"Y05 (Sexual assault by bodily force)",
+false
+],
+"Y06": [
+"Y06 (Neglect and abandonment)",
+true
+],
+"Y06.0": [
+"Y06.0 (By spouse or partner)",
+false
+],
+"Y06.1": [
+"Y06.1 (By parent)",
+false
+],
+"Y06.2": [
+"Y06.2 (By acquaintance or friend)",
+false
+],
+"Y06.8": [
+"Y06.8 (By other specified persons)",
+false
+],
+"Y06.9": [
+"Y06.9 (By unspecified person)",
+false
+],
+"Y07": [
+"Y07 (Other maltreatment syndromes)",
+true
+],
+"Y07.0": [
+"Y07.0 (By spouse or partner)",
+false
+],
+"Y07.1": [
+"Y07.1 (By parent)",
+false
+],
+"Y07.2": [
+"Y07.2 (By acquaintance or friend)",
+false
+],
+"Y07.3": [
+"Y07.3 (By official authorities)",
+false
+],
+"Y07.8": [
+"Y07.8 (By other specified persons)",
+false
+],
+"Y07.9": [
+"Y07.9 (By unspecified person)",
+false
+],
+"Y08": [
+"Y08 (Assault by other specified means)",
+false
+],
+"Y09": [
+"Y09 (Assault by unspecified means)",
+false
+],
+"Y10": [
+"Y10 (Poisoning by and exposure to nonopioid analgesics, antipyretics and antirheumatics, undetermined intent)",
+false
+],
+"Y10-Y34": [
+"Y10-Y34 (Event of undetermined intent)",
+true
+],
+"Y11": [
+"Y11 (Poisoning by and exposure to antiepileptic, sedative-hypnotic, antiparkinsonism and psychotropic drugs, not elsewhere classified, undetermined intent)",
+false
+],
+"Y12": [
+"Y12 (Poisoning by and exposure to narcotics and psychodysleptics [hallucinogens], not elsewhere classified, undetermined intent)",
+false
+],
+"Y13": [
+"Y13 (Poisoning by and exposure to other drugs acting on the autonomic nervous system, undetermined intent)",
+false
+],
+"Y14": [
+"Y14 (Poisoning by and exposure to other and unspecified drugs, medicaments and biological substances, undetermined intent)",
+false
+],
+"Y15": [
+"Y15 (Poisoning by and exposure to alcohol, undetermined intent)",
+false
+],
+"Y16": [
+"Y16 (Poisoning by and exposure to organic solvents and halogenated hydrocarbons and their vapours, undetermined intent)",
+false
+],
+"Y17": [
+"Y17 (Poisoning by and exposure to other gases and vapours, undetermined intent)",
+false
+],
+"Y18": [
+"Y18 (Poisoning by and exposure to pesticides, undetermined intent)",
+false
+],
+"Y19": [
+"Y19 (Poisoning by and exposure to other and unspecified chemicals and noxious substances, undetermined intent)",
+false
+],
+"Y20": [
+"Y20 (Hanging, strangulation and suffocation, undetermined intent)",
+false
+],
+"Y21": [
+"Y21 (Drowning and submersion, undetermined intent)",
+false
+],
+"Y22": [
+"Y22 (Handgun discharge, undetermined intent)",
+false
+],
+"Y23": [
+"Y23 (Rifle, shotgun and larger firearm discharge, undetermined intent)",
+false
+],
+"Y24": [
+"Y24 (Other and unspecified firearm discharge, undetermined intent)",
+false
+],
+"Y25": [
+"Y25 (Contact with explosive material, undetermined intent)",
+false
+],
+"Y26": [
+"Y26 (Exposure to smoke, fire and flames, undetermined intent)",
+false
+],
+"Y27": [
+"Y27 (Contact with steam, hot vapours and hot objects, undetermined intent)",
+false
+],
+"Y28": [
+"Y28 (Contact with sharp object, undetermined intent)",
+false
+],
+"Y29": [
+"Y29 (Contact with blunt object, undetermined intent)",
+false
+],
+"Y30": [
+"Y30 (Falling, jumping or pushed from a high place, undetermined intent)",
+false
+],
+"Y31": [
+"Y31 (Falling, lying or running before or into moving object, undetermined intent)",
+false
+],
+"Y32": [
+"Y32 (Crashing of motor vehicle, undetermined intent)",
+false
+],
+"Y33": [
+"Y33 (Other specified events, undetermined intent)",
+false
+],
+"Y34": [
+"Y34 (Unspecified event, undetermined intent)",
+false
+],
+"Y35": [
+"Y35 (Legal intervention)",
+true
+],
+"Y35-Y36": [
+"Y35-Y36 (Legal intervention and operations of war)",
+true
+],
+"Y35.0": [
+"Y35.0 (Legal intervention involving firearm discharge)",
+false
+],
+"Y35.1": [
+"Y35.1 (Legal intervention involving explosives)",
+false
+],
+"Y35.2": [
+"Y35.2 (Legal intervention involving gas)",
+false
+],
+"Y35.3": [
+"Y35.3 (Legal intervention involving blunt objects)",
+false
+],
+"Y35.4": [
+"Y35.4 (Legal intervention involving sharp objects)",
+false
+],
+"Y35.5": [
+"Y35.5 (Legal execution)",
+false
+],
+"Y35.6": [
+"Y35.6 (Legal intervention involving other specified means)",
+false
+],
+"Y35.7": [
+"Y35.7 (Legal intervention, means unspecified)",
+false
+],
+"Y36": [
+"Y36 (Operations of war)",
+true
+],
+"Y40": [
+"Y40 (Systemic antibiotics)",
+true
+],
+"Y40-Y59": [
+"Y40-Y59 (Drugs, medicaments and biological substances causing adverse effects in therapeutic use)",
+true
+],
+"Y40-Y84": [
+"Y40-Y84 (Complications of medical and surgical care)",
+true
+],
+"Y41": [
+"Y41 (Other systemic anti-infectives and antiparasitics)",
+true
+],
+"Y42": [
+"Y42 (Hormones and their synthetic substitutes and antagonists, not elsewhere classified)",
+true
+],
+"Y43": [
+"Y43 (Primarily systemic agents)",
+true
+],
+"Y44": [
+"Y44 (Agents primarily affecting blood constituents)",
+true
+],
+"Y45": [
+"Y45 (Analgesics, antipyretics and anti-inflammatory drugs)",
+true
+],
+"Y46": [
+"Y46 (Antiepileptics and antiparkinsonism drugs)",
+true
+],
+"Y47": [
+"Y47 (Sedatives, hypnotics and antianxiety drugs)",
+true
+],
+"Y48": [
+"Y48 (Anaesthetics and therapeutic gases)",
+true
+],
+"Y49": [
+"Y49 (Psychotropic drugs, not elsewhere classified)",
+true
+],
+"Y50": [
+"Y50 (Central nervous system stimulants, not elsewhere classified)",
+true
+],
+"Y51": [
+"Y51 (Drugs primarily affecting the autonomic nervous system)",
+true
+],
+"Y52": [
+"Y52 (Agents primarily affecting the cardiovascular system)",
+true
+],
+"Y53": [
+"Y53 (Agents primarily affecting the gastrointestinal system)",
+true
+],
+"Y54": [
+"Y54 (Agents primarily affecting water-balance and mineral and uric acid metabolism)",
+true
+],
+"Y55": [
+"Y55 (Agents primarily acting on smooth and skeletal muscles and the respiratory system)",
+true
+],
+"Y56": [
+"Y56 (Topical agents primarily affecting skin and mucous membrane and ophthalmological, otorhinolaryngological and dental drugs)",
+true
+],
+"Y57": [
+"Y57 (Other and unspecified drugs and medicaments)",
+true
+],
+"Y58": [
+"Y58 (Bacterial vaccines)",
+true
+],
+"Y59": [
+"Y59 (Other and unspecified vaccines and biological substances)",
+true
+],
+"Y60-Y69": [
+"Y60-Y69 (Misadventures to patients during surgical and medical care)",
+true
+],
+"Y70-Y82": [
+"Y70-Y82 (Medical devices associated with adverse incidents in diagnostic and therapeutic use)",
+true
+],
+"Y83-Y84": [
+"Y83-Y84 (Surgical and other medical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure)",
+true
+],
+"Y85": [
+"Y85 (Sequelae of transport accidents)",
+true
+],
+"Y85-Y89": [
+"Y85-Y89 (Sequelae of external causes of morbidity and mortality)",
+true
+],
+"Y86": [
+"Y86 (Sequelae of other accidents)",
+false
+],
+"Y87": [
+"Y87 (Sequelae of intentional self-harm, assault and events of undetermined intent)",
+true
+],
+"Y87.0": [
+"Y87.0 (Sequelae of intentional self-harm)",
+false
+],
+"Y87.1": [
+"Y87.1 (Sequelae of assault)",
+false
+],
+"Y87.2": [
+"Y87.2 (Sequelae of events of undetermined intent)",
+false
+],
+"Y88": [
+"Y88 (Sequelae with surgical and medical care as external cause)",
+true
+],
+"Y89": [
+"Y89 (Sequelae of other external causes)",
+true
+]
+}

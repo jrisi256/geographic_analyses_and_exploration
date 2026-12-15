@@ -1,0 +1,24 @@
+# A batch: `defaults` apply to every query, and each query can override them.
+# Each query needs a unique `name` (it becomes the output file name).
+# Queries already saved are skipped, so a crashed batch can just be re-run.
+#
+# Run with:  uv run wonder --config queries/example_batch.yaml
+
+defaults:
+  group_by: [State, Year]
+  years: all
+
+queries:
+  - name: homicide_2018_2024
+    dataset: ucd-icd10-expanded
+    icd10: [X85-X99, Y00-Y09, Y87.1]
+
+  - name: homicide_1999_2020
+    dataset: ucd-icd10
+    icd10: [X85-X99, Y00-Y09, Y87.1]
+
+  - name: alcohol_liver_2018_2024_by_age
+    dataset: ucd-icd10-expanded
+    group_by: [State, Ten-Year Age Groups]
+    age_groups: {values: ["25-34 years", "35-44 years", "45-54 years", "55-64 years"]}
+    icd10: [K70, K73-K74]
