@@ -189,7 +189,7 @@ def plain_code_years(dataset: Dataset, codes: list[str], cache: Path) -> dict[st
             print(f"  {dataset.key}: checking which years record codes without sub-codes "
                   f"({i}/{len(chunks)}: {', '.join(chunk)})")
             if i > 1:
-                time.sleep(5)
+                time.sleep(15)  # same pace as downloads
             q = Query(name=f"plain_codes_{i}", dataset=dataset,
                       values={"group_by": ["Year", "Cause of death"], "icd10": chunk})
             rows += [r for r in session.table(q) if r["Notes"] == ""]

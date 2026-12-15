@@ -215,7 +215,7 @@ def notes_markdown(findings: list[Finding], entries: list[Entry], spec_path: Pat
 # -- validation ------------------------------------------------------------------
 
 
-def validate(entries: list[Entry], delay: float = 5) -> list[str]:
+def validate(entries: list[Entry], delay: float = 15) -> list[str]:
     """State-level check of allcause - not_cause == cause for every complement."""
     lists = {(e.prefix, e.name): e for e in entries}
     checks = [e for e in entries if e.cause]

@@ -147,7 +147,7 @@ results.
 
 **`--validate`.** Runs state-level queries checking allcause − not_cause =
 cause for every complement and year range (about three queries per complement,
-so 15-20 minutes for a spec like `despair_homicide`), prints OK or MISMATCH for
+so about 25 minutes for a spec like `despair_homicide`), prints OK or MISMATCH for
 each, and records the results in the coding notes. It exits with an error if
 anything mismatches.
 
