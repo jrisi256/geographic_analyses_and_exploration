@@ -99,19 +99,24 @@ The workflow:
 ```bash
 # 1. generate the batch file (and check it against WONDER)
 uv run wonder-build queries/specs/despair_homicide.yaml --validate
-# 2. preview, then download, all or part of it
-uv run wonder --config queries/despair_homicide_county.yaml --only '*_homicide_all' --only '*_homicide_no*' --dry-run
-uv run wonder --config queries/despair_homicide_county.yaml --only '*_homicide_all' --only '*_homicide_no*'
+# 2. preview, then download, all or part of it (here: what homicide needs)
+uv run wonder --config queries/despair_homicide_county.yaml --only '*_allcause_*' --only '*_not_homicide_all' --only '*_not_homicide_no*' --dry-run
+uv run wonder --config queries/despair_homicide_county.yaml --only '*_allcause_*' --only '*_not_homicide_all' --only '*_not_homicide_no*'
 ```
 
 A spec lists the datasets and their years, `group_by`, and named cause groups
-(ICD-10 code lists). For every dataset and cause, the generator makes one query
-per year pattern: all years, then every set of years leaving exactly one out.
-Query names are `<dataset prefix>_<cause>_<all|noYYYY>`. Two switches add more:
+(ICD-10 code lists). For every code list, the generator makes one query per
+year pattern: all years, then every set of years leaving exactly one out. Query
+names are `<dataset prefix>_<list>_<all|noYYYY>`. The switches:
 
 * `allcause: true`: all deaths (`<prefix>_allcause_...`).
 * `complements: true`: for each cause, every death *except* that cause
-  (`<prefix>_not_<cause>_...`), so cause = allcause − not_cause.
+  (`<prefix>_not_<cause>_...`), so cause = allcause − not_cause. With
+  complements on, the causes themselves are **not** queried (redundant); their
+  code lists stay in the batch file marked `# (reference)`, since validation and
+  the coding notes use them.
+* `cause_queries: true` (optional): query the causes themselves as well. Without
+  complements, causes are always queried.
 
 Careful with `--only` patterns: `*_homicide_*` also matches `homicide_legal`,
 and `*_not_homicide_*` matches `not_homicide_legal`. Use `--dry-run` to check.
@@ -128,7 +133,9 @@ so typos are caught before any query runs.
 with no fourth character) belong in the complement, but WONDER can't select
 them without also selecting K85.2. The generator asks WONDER which years record
 each such code without sub-codes (a few queries per dataset, cached in
-`queries/icd10_trees/<dataset>.plain_codes.json`). In those years the cause's
+`queries/icd10_trees/<dataset>.plain_codes.json` along with the years checked;
+when a spec asks for years beyond those, e.g. after WONDER adds a year, the
+codes are checked again). In those years the cause's
 sub-codes are 0 by construction, so the complement uses the whole code there.
 When that differs between years, the complement is queried separately per year
 range, named `<prefix>_not_<cause>_y<first>-<last>_...`; combine the ranges by
@@ -152,18 +159,19 @@ each, and records the results in the coding notes. It exits with an error if
 anything mismatches.
 
 When to use it: the first time you generate a spec with `complements: true`,
-and whenever the generated queries change (cause definitions, datasets, years,
-or the saved code trees). Run it before downloading county data. It isn't
+and whenever causes, complements or years change (cause definitions, datasets,
+years, or the saved code trees). Run it before downloading county data. It isn't
 needed when re-generating an unchanged spec, and does nothing without
 complements.
 
 You can always tell from the coding notes whether the current batch has been
-checked. Validation results are stored with a fingerprint of the generated
-queries. Re-generating without `--validate` keeps the earlier results if the
-queries are unchanged; if they changed, the notes say **Not validated** (and
-the generator prints a reminder) until you run `--validate` again. The
-fingerprint covers the generated queries, not the spec text, so editing a
-comment in the spec doesn't invalidate anything.
+checked. Validation results are stored with a fingerprint of exactly what was
+checked: each complement's codes and years, and its cause's codes.
+Re-generating without `--validate` keeps the earlier results if those are
+unchanged; if any changed, the notes say **Not validated** (and the generator
+prints a reminder) until you run `--validate` again. Adding or removing download
+queries (e.g. `cause_queries`) or editing comments in the spec doesn't
+invalidate anything.
 
 For a new project, add a new spec.
 

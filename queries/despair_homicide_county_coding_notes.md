@@ -19,22 +19,22 @@ Complements: in those years the complement includes all of K85 (plain K85 deaths
 
 ## Validation (state level: allcause - not_cause == cause)
 
-Run 2026-12-15 for batch fingerprint `34583b3eaa5f`.
+Run 2026-12-17 for fingerprint `513c58839d3c`.
 
-* OK       ucd2018_not_cd2015_alcohol (2018-2024): 52/52 states match
-* OK       ucd2018_not_cd2015_drugs (2018-2024): 52/52 states match
-* OK       ucd2018_not_cd2015_liver (2018-2024): 52/52 states match
-* OK       ucd2018_not_cd2023_alcohol (2018-2024): 52/52 states match
-* OK       ucd2018_not_cd2023_drugs (2018-2024): 52/52 states match
-* OK       ucd2018_not_cd2023_liver (2018-2024): 52/52 states match
-* OK       ucd2018_not_jec2019_alcohol (2018-2024): 52/52 states match
-* OK       ucd2018_not_jec2019_drugs (2018-2024): 52/52 states match
-* OK       ucd2018_not_nchs_alcohol (2018-2024): 52/52 states match
-* OK       ucd2018_not_nchs_drugs (2018-2024): 52/52 states match
-* OK       ucd2018_not_jec_nchs_liver (2018-2024): 52/52 states match
-* OK       ucd2018_not_suicide (2018-2024): 52/52 states match
-* OK       ucd2018_not_homicide (2018-2024): 52/52 states match
-* OK       ucd2018_not_homicide_legal (2018-2024): 52/52 states match
+* OK       ucd2018_not_cd2015_alcohol (2018-2025): 52/52 states match
+* OK       ucd2018_not_cd2015_drugs (2018-2025): 52/52 states match
+* OK       ucd2018_not_cd2015_liver (2018-2025): 52/52 states match
+* OK       ucd2018_not_cd2023_alcohol (2018-2025): 52/52 states match
+* OK       ucd2018_not_cd2023_drugs (2018-2025): 52/52 states match
+* OK       ucd2018_not_cd2023_liver (2018-2025): 52/52 states match
+* OK       ucd2018_not_jec2019_alcohol (2018-2025): 52/52 states match
+* OK       ucd2018_not_jec2019_drugs (2018-2025): 52/52 states match
+* OK       ucd2018_not_nchs_alcohol (2018-2025): 52/52 states match
+* OK       ucd2018_not_nchs_drugs (2018-2025): 52/52 states match
+* OK       ucd2018_not_jec_nchs_liver (2018-2025): 52/52 states match
+* OK       ucd2018_not_suicide (2018-2025): 52/52 states match
+* OK       ucd2018_not_homicide (2018-2025): 52/52 states match
+* OK       ucd2018_not_homicide_legal (2018-2025): 52/52 states match
 * OK       ucd1999_not_cd2015_alcohol (1999-2017): 52/52 states match
 * OK       ucd1999_not_cd2015_drugs (1999-2017): 52/52 states match
 * OK       ucd1999_not_cd2015_liver (1999-2017): 52/52 states match

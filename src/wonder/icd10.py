@@ -169,15 +169,21 @@ class Tree:
         return out
 
 
-def plain_code_years(dataset: Dataset, codes: list[str], cache: Path) -> dict[str, dict[str, str]]:
+def plain_code_years(dataset: Dataset, codes: list[str], years: list[int],
+                     cache: Path) -> dict[str, dict[str, str]]:
     """For each code, the years with deaths recorded under the plain code alone.
 
     Asks WONDER for the codes' deaths by Year x Cause of death, ten codes per
-    query, for codes not already in ``cache``. Returns {code: {year: deaths}},
-    where deaths may be "Suppressed"; an empty dict means the plain code was
-    never used.
+    query. Results are cached with the years they covered; codes are checked
+    again whenever ``years`` goes beyond those (e.g. after WONDER adds a year).
+    Returns {code: {year: deaths}}, where deaths may be "Suppressed"; an empty
+    dict means the plain code was not used in the years checked.
     """
-    known: dict[str, dict[str, str]] = json.loads(cache.read_text()) if cache.exists() else {}
+    saved = json.loads(cache.read_text()) if cache.exists() else {}
+    checked = set(saved.get("years_checked", []))
+    known: dict[str, dict[str, str]] = saved.get("codes", {})
+    if not set(years) <= checked:
+        known, checked = {}, set()  # new years: every code needs checking again
     todo = [c for c in codes if c not in known]
     if not todo:
         return {c: known[c] for c in codes}
@@ -199,8 +205,14 @@ def plain_code_years(dataset: Dataset, codes: list[str], cache: Path) -> dict[st
             for r in rows
             if r["Cause of death Code"].strip() == code and r["Deaths"].strip() not in ("0", "")
         }
+    # Years these queries covered (every year of the dataset). Codes kept from
+    # the cache were checked for ``checked`` years, so coverage is the overlap.
+    covered = {int(r["Year Code"].strip()) for r in rows if r["Year Code"].strip().isdigit()}
+    if checked:
+        covered &= checked
     cache.parent.mkdir(parents=True, exist_ok=True)
-    cache.write_text(json.dumps(known, indent=1, sort_keys=True) + "\n")
+    cache.write_text(json.dumps({"years_checked": sorted(covered), "codes": known},
+                                indent=1, sort_keys=True) + "\n")
     return {c: known[c] for c in codes}
 
 

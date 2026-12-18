@@ -4,21 +4,23 @@
 # Coding issues that affect these data are described in queries/despair_homicide_county_coding_notes.md.
 
 # Code lists, defined once and reused below via *alias (ignored by the loader).
+# Lists marked (reference) define a cause but have no queries: with
+# complements on, the cause is allcause - not_<cause>.
 cause_lists:
-  ucd2018_cd2015_alcohol: &ucd2018_cd2015_alcohol [X45, Y15]
-  ucd2018_cd2015_drugs: &ucd2018_cd2015_drugs [X40-X44, Y10-Y14, Y45, Y47, Y49]
-  ucd2018_cd2015_liver: &ucd2018_cd2015_liver [K70, K73, K74.0-K74.6]
-  ucd2018_cd2023_alcohol: &ucd2018_cd2023_alcohol [X45, Y15, F10, G31.2]
-  ucd2018_cd2023_drugs: &ucd2018_cd2023_drugs [X40-X44, Y10-Y14, F11-F16, F18, F19]
-  ucd2018_cd2023_liver: &ucd2018_cd2023_liver [K70, K74.6]
-  ucd2018_jec2019_alcohol: &ucd2018_jec2019_alcohol [X45, Y15, F10, G31.2, E24.4, G62.1, G72.1, I42.6, K29.2, K85.2, K86.0, R78.0, O35.4, P04.3, Q86.0]
-  ucd2018_jec2019_drugs: &ucd2018_jec2019_drugs [X40-X44, Y10-Y14, F11-F16]
-  ucd2018_nchs_alcohol: &ucd2018_nchs_alcohol [X45, Y15, F10, G31.2, E24.4, G62.1, G72.1, I42.6, K29.2, K85.2, K86.0, R78.0]
-  ucd2018_nchs_drugs: &ucd2018_nchs_drugs [X40-X44, Y10-Y14, F11.0-F11.5, F11.7-F11.9, F12.0-F12.5, F12.7-F12.9, F13.0-F13.5, F13.7-F13.9, F14.0-F14.5, F14.7-F14.9, F15.0-F15.5, F15.7-F15.9, F16.0-F16.5, F16.7-F16.9, F18.0-F18.5, F18.7-F18.9, F19.0-F19.5, F19.7-F19.9, F17.0, F17.3-F17.5, F17.7-F17.9, R78.1-R78.5, D52.1, D59.0, D59.2, D61.1, D64.2, E06.4, E16.0, E23.1, E24.2, E27.3, E66.1, G21.1, G24.0, G25.1, G25.4, G25.6, G44.4, G62.0, G72.0, I95.2, J70.2-J70.4, K85.3, L10.5, L27.0, L27.1, M10.2, M32.0, M80.4, M81.4, M83.5, M87.1, R50.2]
-  ucd2018_jec_nchs_liver: &ucd2018_jec_nchs_liver [K70]
-  ucd2018_suicide: &ucd2018_suicide [X60-X64, X65, X66-X84, Y87.0]
-  ucd2018_homicide: &ucd2018_homicide [X85-X99, Y00-Y05, Y06.0-Y06.2, Y06.8, Y06.9, Y07.0-Y07.3, Y07.8, Y07.9, Y08, Y09, Y87.1]
-  ucd2018_homicide_legal: &ucd2018_homicide_legal [X85-X99, Y00-Y05, Y06.0-Y06.2, Y06.8, Y06.9, Y07.0-Y07.3, Y07.8, Y07.9, Y08, Y09, Y87.1, Y35.0-Y35.4, Y35.6, Y35.7]
+  ucd2018_cd2015_alcohol: &ucd2018_cd2015_alcohol [X45, Y15]  # (reference)
+  ucd2018_cd2015_drugs: &ucd2018_cd2015_drugs [X40-X44, Y10-Y14, Y45, Y47, Y49]  # (reference)
+  ucd2018_cd2015_liver: &ucd2018_cd2015_liver [K70, K73, K74.0-K74.6]  # (reference)
+  ucd2018_cd2023_alcohol: &ucd2018_cd2023_alcohol [X45, Y15, F10, G31.2]  # (reference)
+  ucd2018_cd2023_drugs: &ucd2018_cd2023_drugs [X40-X44, Y10-Y14, F11-F16, F18, F19]  # (reference)
+  ucd2018_cd2023_liver: &ucd2018_cd2023_liver [K70, K74.6]  # (reference)
+  ucd2018_jec2019_alcohol: &ucd2018_jec2019_alcohol [X45, Y15, F10, G31.2, E24.4, G62.1, G72.1, I42.6, K29.2, K85.2, K86.0, R78.0, O35.4, P04.3, Q86.0]  # (reference)
+  ucd2018_jec2019_drugs: &ucd2018_jec2019_drugs [X40-X44, Y10-Y14, F11-F16]  # (reference)
+  ucd2018_nchs_alcohol: &ucd2018_nchs_alcohol [X45, Y15, F10, G31.2, E24.4, G62.1, G72.1, I42.6, K29.2, K85.2, K86.0, R78.0]  # (reference)
+  ucd2018_nchs_drugs: &ucd2018_nchs_drugs [X40-X44, Y10-Y14, F11.0-F11.5, F11.7-F11.9, F12.0-F12.5, F12.7-F12.9, F13.0-F13.5, F13.7-F13.9, F14.0-F14.5, F14.7-F14.9, F15.0-F15.5, F15.7-F15.9, F16.0-F16.5, F16.7-F16.9, F18.0-F18.5, F18.7-F18.9, F19.0-F19.5, F19.7-F19.9, F17.0, F17.3-F17.5, F17.7-F17.9, R78.1-R78.5, D52.1, D59.0, D59.2, D61.1, D64.2, E06.4, E16.0, E23.1, E24.2, E27.3, E66.1, G21.1, G24.0, G25.1, G25.4, G25.6, G44.4, G62.0, G72.0, I95.2, J70.2-J70.4, K85.3, L10.5, L27.0, L27.1, M10.2, M32.0, M80.4, M81.4, M83.5, M87.1, R50.2]  # (reference)
+  ucd2018_jec_nchs_liver: &ucd2018_jec_nchs_liver [K70]  # (reference)
+  ucd2018_suicide: &ucd2018_suicide [X60-X64, X65, X66-X84, Y87.0]  # (reference)
+  ucd2018_homicide: &ucd2018_homicide [X85-X99, Y00-Y05, Y06.0-Y06.2, Y06.8, Y06.9, Y07.0-Y07.3, Y07.8, Y07.9, Y08, Y09, Y87.1]  # (reference)
+  ucd2018_homicide_legal: &ucd2018_homicide_legal [X85-X99, Y00-Y05, Y06.0-Y06.2, Y06.8, Y06.9, Y07.0-Y07.3, Y07.8, Y07.9, Y08, Y09, Y87.1, Y35.0-Y35.4, Y35.6, Y35.7]  # (reference)
   ucd2018_allcause: &ucd2018_allcause all
   ucd2018_not_cd2015_alcohol: &ucd2018_not_cd2015_alcohol [=A00-B99, =C00-D48, =D50-D89, =E00-E88, =F01-F99, =G00-G98, =H00-H57, =H60-H93, =I00-I99, =J00-J98, =K00-K92, =L00-L98, =M00-M99, =N00-N98, =O00-O99, =P00-P96, =Q00-Q99, =R00-R99, =U00-U99, =V01-V99, =W00-W19, =W20-W49, =W50-W64, =W65-W74, =W75-W84, =W85-W99, =X00-X09, =X10-X19, =X20-X29, =X30-X39, X40, X41, X42, X43, X44, X46, X47, X48, X49, =X50-X57, =X58-X59, =X60-X84, =X85-Y09, Y10, Y11, Y12, Y13, Y14, Y16, Y17, Y18, Y19, Y20, Y21, Y22, Y23, Y24, Y25, Y26, Y27, Y28, Y29, Y30, Y31, Y32, Y33, Y34, =Y35-Y36, =Y40-Y84, =Y85-Y89]
   ucd2018_not_cd2015_drugs: &ucd2018_not_cd2015_drugs [=A00-B99, =C00-D48, =D50-D89, =E00-E88, =F01-F99, =G00-G98, =H00-H57, =H60-H93, =I00-I99, =J00-J98, =K00-K92, =L00-L98, =M00-M99, =N00-N98, =O00-O99, =P00-P96, =Q00-Q99, =R00-R99, =U00-U99, =V01-V99, =W00-W19, =W20-W49, =W50-W64, =W65-W74, =W75-W84, =W85-W99, =X00-X09, =X10-X19, =X20-X29, =X30-X39, X45, X46, X47, X48, X49, =X50-X57, =X58-X59, =X60-X84, =X85-Y09, Y15, Y16, Y17, Y18, Y19, Y20, Y21, Y22, Y23, Y24, Y25, Y26, Y27, Y28, Y29, Y30, Y31, Y32, Y33, Y34, =Y35-Y36, Y40, Y41, Y42, Y43, Y44, Y46, Y48, Y50, Y51, Y52, Y53, Y54, Y55, Y56, Y57, Y58, Y59, =Y60-Y69, =Y70-Y82, =Y83-Y84, =Y85-Y89]
@@ -34,20 +36,20 @@ cause_lists:
   ucd2018_not_suicide: &ucd2018_not_suicide [=A00-B99, =C00-D48, =D50-D89, =E00-E88, =F01-F99, =G00-G98, =H00-H57, =H60-H93, =I00-I99, =J00-J98, =K00-K92, =L00-L98, =M00-M99, =N00-N98, =O00-O99, =P00-P96, =Q00-Q99, =R00-R99, =U00-U99, =V01-V99, =W00-X59, =X85-Y09, =Y10-Y34, =Y35-Y36, =Y40-Y84, Y85, Y86, Y87.1, Y87.2, Y88, Y89]
   ucd2018_not_homicide: &ucd2018_not_homicide [=A00-B99, =C00-D48, =D50-D89, =E00-E88, =F01-F99, =G00-G98, =H00-H57, =H60-H93, =I00-I99, =J00-J98, =K00-K92, =L00-L98, =M00-M99, =N00-N98, =O00-O99, =P00-P96, =Q00-Q99, =R00-R99, =U00-U99, =V01-V99, =W00-X59, =X60-X84, =Y10-Y34, =Y35-Y36, =Y40-Y84, Y85, Y86, Y87.0, Y87.2, Y88, Y89]
   ucd2018_not_homicide_legal: &ucd2018_not_homicide_legal [=A00-B99, =C00-D48, =D50-D89, =E00-E88, =F01-F99, =G00-G98, =H00-H57, =H60-H93, =I00-I99, =J00-J98, =K00-K92, =L00-L98, =M00-M99, =N00-N98, =O00-O99, =P00-P96, =Q00-Q99, =R00-R99, =U00-U99, =V01-V99, =W00-X59, =X60-X84, =Y10-Y34, Y35.5, Y36, =Y40-Y84, Y85, Y86, Y87.0, Y87.2, Y88, Y89]
-  ucd1999_cd2015_alcohol: &ucd1999_cd2015_alcohol [X45, Y15]
-  ucd1999_cd2015_drugs: &ucd1999_cd2015_drugs [X40-X44, Y10-Y14, Y45, Y47, Y49]
-  ucd1999_cd2015_liver: &ucd1999_cd2015_liver [K70, K73, K74.0-K74.6]
-  ucd1999_cd2023_alcohol: &ucd1999_cd2023_alcohol [X45, Y15, F10, G31.2]
-  ucd1999_cd2023_drugs: &ucd1999_cd2023_drugs [X40-X44, Y10-Y14, F11-F16, F18, F19]
-  ucd1999_cd2023_liver: &ucd1999_cd2023_liver [K70, K74.6]
-  ucd1999_jec2019_alcohol: &ucd1999_jec2019_alcohol [X45, Y15, F10, G31.2, E24.4, G62.1, G72.1, I42.6, K29.2, K85.2, K86.0, R78.0, O35.4, P04.3, Q86.0]
-  ucd1999_jec2019_drugs: &ucd1999_jec2019_drugs [X40-X44, Y10-Y14, F11-F16]
-  ucd1999_nchs_alcohol: &ucd1999_nchs_alcohol [X45, Y15, F10, G31.2, E24.4, G62.1, G72.1, I42.6, K29.2, K85.2, K86.0, R78.0]
-  ucd1999_nchs_drugs: &ucd1999_nchs_drugs [X40-X44, Y10-Y14, F11.0-F11.5, F11.7-F11.9, F12.0-F12.5, F12.7-F12.9, F13.0-F13.5, F13.7-F13.9, F14.0-F14.5, F14.7-F14.9, F15.0-F15.5, F15.7-F15.9, F16.0-F16.5, F16.7-F16.9, F18.0-F18.5, F18.7-F18.9, F19.0-F19.5, F19.7-F19.9, F17.0, F17.3-F17.5, F17.7-F17.9, R78.1-R78.5, D52.1, D59.0, D59.2, D61.1, D64.2, E06.4, E16.0, E23.1, E24.2, E27.3, E66.1, G21.1, G24.0, G25.1, G25.4, G25.6, G44.4, G62.0, G72.0, I95.2, J70.2-J70.4, K85.3, L10.5, L27.0, L27.1, M10.2, M32.0, M80.4, M81.4, M83.5, M87.1, R50.2]
-  ucd1999_jec_nchs_liver: &ucd1999_jec_nchs_liver [K70]
-  ucd1999_suicide: &ucd1999_suicide [X60-X64, X65, X66-X84, Y87.0]
-  ucd1999_homicide: &ucd1999_homicide [X85-X99, Y00-Y05, Y06.0-Y06.2, Y06.8, Y06.9, Y07.0-Y07.3, Y07.8, Y07.9, Y08, Y09, Y87.1]
-  ucd1999_homicide_legal: &ucd1999_homicide_legal [X85-X99, Y00-Y05, Y06.0-Y06.2, Y06.8, Y06.9, Y07.0-Y07.3, Y07.8, Y07.9, Y08, Y09, Y87.1, Y35.0-Y35.4, Y35.6, Y35.7]
+  ucd1999_cd2015_alcohol: &ucd1999_cd2015_alcohol [X45, Y15]  # (reference)
+  ucd1999_cd2015_drugs: &ucd1999_cd2015_drugs [X40-X44, Y10-Y14, Y45, Y47, Y49]  # (reference)
+  ucd1999_cd2015_liver: &ucd1999_cd2015_liver [K70, K73, K74.0-K74.6]  # (reference)
+  ucd1999_cd2023_alcohol: &ucd1999_cd2023_alcohol [X45, Y15, F10, G31.2]  # (reference)
+  ucd1999_cd2023_drugs: &ucd1999_cd2023_drugs [X40-X44, Y10-Y14, F11-F16, F18, F19]  # (reference)
+  ucd1999_cd2023_liver: &ucd1999_cd2023_liver [K70, K74.6]  # (reference)
+  ucd1999_jec2019_alcohol: &ucd1999_jec2019_alcohol [X45, Y15, F10, G31.2, E24.4, G62.1, G72.1, I42.6, K29.2, K85.2, K86.0, R78.0, O35.4, P04.3, Q86.0]  # (reference)
+  ucd1999_jec2019_drugs: &ucd1999_jec2019_drugs [X40-X44, Y10-Y14, F11-F16]  # (reference)
+  ucd1999_nchs_alcohol: &ucd1999_nchs_alcohol [X45, Y15, F10, G31.2, E24.4, G62.1, G72.1, I42.6, K29.2, K85.2, K86.0, R78.0]  # (reference)
+  ucd1999_nchs_drugs: &ucd1999_nchs_drugs [X40-X44, Y10-Y14, F11.0-F11.5, F11.7-F11.9, F12.0-F12.5, F12.7-F12.9, F13.0-F13.5, F13.7-F13.9, F14.0-F14.5, F14.7-F14.9, F15.0-F15.5, F15.7-F15.9, F16.0-F16.5, F16.7-F16.9, F18.0-F18.5, F18.7-F18.9, F19.0-F19.5, F19.7-F19.9, F17.0, F17.3-F17.5, F17.7-F17.9, R78.1-R78.5, D52.1, D59.0, D59.2, D61.1, D64.2, E06.4, E16.0, E23.1, E24.2, E27.3, E66.1, G21.1, G24.0, G25.1, G25.4, G25.6, G44.4, G62.0, G72.0, I95.2, J70.2-J70.4, K85.3, L10.5, L27.0, L27.1, M10.2, M32.0, M80.4, M81.4, M83.5, M87.1, R50.2]  # (reference)
+  ucd1999_jec_nchs_liver: &ucd1999_jec_nchs_liver [K70]  # (reference)
+  ucd1999_suicide: &ucd1999_suicide [X60-X64, X65, X66-X84, Y87.0]  # (reference)
+  ucd1999_homicide: &ucd1999_homicide [X85-X99, Y00-Y05, Y06.0-Y06.2, Y06.8, Y06.9, Y07.0-Y07.3, Y07.8, Y07.9, Y08, Y09, Y87.1]  # (reference)
+  ucd1999_homicide_legal: &ucd1999_homicide_legal [X85-X99, Y00-Y05, Y06.0-Y06.2, Y06.8, Y06.9, Y07.0-Y07.3, Y07.8, Y07.9, Y08, Y09, Y87.1, Y35.0-Y35.4, Y35.6, Y35.7]  # (reference)
   ucd1999_allcause: &ucd1999_allcause all
   ucd1999_not_cd2015_alcohol: &ucd1999_not_cd2015_alcohol [=A00-B99, =C00-D48, =D50-D89, =E00-E88, =F01-F99, =G00-G98, =H00-H57, =H60-H93, =I00-I99, =J00-J98, =K00-K92, =L00-L98, =M00-M99, =N00-N98, =O00-O99, =P00-P96, =Q00-Q99, =R00-R99, =U00-U99, =V01-V99, =W00-W19, =W20-W49, =W50-W64, =W65-W74, =W75-W84, =W85-W99, =X00-X09, =X10-X19, =X20-X29, =X30-X39, X40, X41, X42, X43, X44, X46, X47, X48, X49, =X50-X57, =X58-X59, =X60-X84, =X85-Y09, Y10, Y11, Y12, Y13, Y14, Y16, Y17, Y18, Y19, Y20, Y21, Y22, Y23, Y24, Y25, Y26, Y27, Y28, Y29, Y30, Y31, Y32, Y33, Y34, =Y35-Y36, =Y40-Y84, =Y85-Y89]
   ucd1999_not_cd2015_drugs: &ucd1999_not_cd2015_drugs [=A00-B99, =C00-D48, =D50-D89, =E00-E88, =F01-F99, =G00-G98, =H00-H57, =H60-H93, =I00-I99, =J00-J98, =K00-K92, =L00-L98, =M00-M99, =N00-N98, =O00-O99, =P00-P96, =Q00-Q99, =R00-R99, =U00-U99, =V01-V99, =W00-W19, =W20-W49, =W50-W64, =W65-W74, =W75-W84, =W85-W99, =X00-X09, =X10-X19, =X20-X29, =X30-X39, X45, X46, X47, X48, X49, =X50-X57, =X58-X59, =X60-X84, =X85-Y09, Y15, Y16, Y17, Y18, Y19, Y20, Y21, Y22, Y23, Y24, Y25, Y26, Y27, Y28, Y29, Y30, Y31, Y32, Y33, Y34, =Y35-Y36, Y40, Y41, Y42, Y43, Y44, Y46, Y48, Y50, Y51, Y52, Y53, Y54, Y55, Y56, Y57, Y58, Y59, =Y60-Y69, =Y70-Y82, =Y83-Y84, =Y85-Y89]
@@ -71,2054 +73,546 @@ defaults:
   group_by: [County]
 
 queries:
-  - name: ucd2018_cd2015_alcohol_all
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2015_alcohol
-  - name: ucd2018_cd2015_alcohol_no2018
-    dataset: ucd-icd10-expanded
-    years: [2019, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2015_alcohol
-  - name: ucd2018_cd2015_alcohol_no2019
-    dataset: ucd-icd10-expanded
-    years: [2018, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2015_alcohol
-  - name: ucd2018_cd2015_alcohol_no2020
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2015_alcohol
-  - name: ucd2018_cd2015_alcohol_no2021
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2015_alcohol
-  - name: ucd2018_cd2015_alcohol_no2022
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2023, 2024]
-    icd10: *ucd2018_cd2015_alcohol
-  - name: ucd2018_cd2015_alcohol_no2023
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2024]
-    icd10: *ucd2018_cd2015_alcohol
-  - name: ucd2018_cd2015_alcohol_no2024
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023]
-    icd10: *ucd2018_cd2015_alcohol
-  - name: ucd2018_cd2015_drugs_all
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2015_drugs
-  - name: ucd2018_cd2015_drugs_no2018
-    dataset: ucd-icd10-expanded
-    years: [2019, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2015_drugs
-  - name: ucd2018_cd2015_drugs_no2019
-    dataset: ucd-icd10-expanded
-    years: [2018, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2015_drugs
-  - name: ucd2018_cd2015_drugs_no2020
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2015_drugs
-  - name: ucd2018_cd2015_drugs_no2021
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2015_drugs
-  - name: ucd2018_cd2015_drugs_no2022
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2023, 2024]
-    icd10: *ucd2018_cd2015_drugs
-  - name: ucd2018_cd2015_drugs_no2023
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2024]
-    icd10: *ucd2018_cd2015_drugs
-  - name: ucd2018_cd2015_drugs_no2024
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023]
-    icd10: *ucd2018_cd2015_drugs
-  - name: ucd2018_cd2015_liver_all
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2015_liver
-  - name: ucd2018_cd2015_liver_no2018
-    dataset: ucd-icd10-expanded
-    years: [2019, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2015_liver
-  - name: ucd2018_cd2015_liver_no2019
-    dataset: ucd-icd10-expanded
-    years: [2018, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2015_liver
-  - name: ucd2018_cd2015_liver_no2020
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2015_liver
-  - name: ucd2018_cd2015_liver_no2021
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2015_liver
-  - name: ucd2018_cd2015_liver_no2022
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2023, 2024]
-    icd10: *ucd2018_cd2015_liver
-  - name: ucd2018_cd2015_liver_no2023
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2024]
-    icd10: *ucd2018_cd2015_liver
-  - name: ucd2018_cd2015_liver_no2024
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023]
-    icd10: *ucd2018_cd2015_liver
-  - name: ucd2018_cd2023_alcohol_all
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2023_alcohol
-  - name: ucd2018_cd2023_alcohol_no2018
-    dataset: ucd-icd10-expanded
-    years: [2019, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2023_alcohol
-  - name: ucd2018_cd2023_alcohol_no2019
-    dataset: ucd-icd10-expanded
-    years: [2018, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2023_alcohol
-  - name: ucd2018_cd2023_alcohol_no2020
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2023_alcohol
-  - name: ucd2018_cd2023_alcohol_no2021
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2023_alcohol
-  - name: ucd2018_cd2023_alcohol_no2022
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2023, 2024]
-    icd10: *ucd2018_cd2023_alcohol
-  - name: ucd2018_cd2023_alcohol_no2023
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2024]
-    icd10: *ucd2018_cd2023_alcohol
-  - name: ucd2018_cd2023_alcohol_no2024
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023]
-    icd10: *ucd2018_cd2023_alcohol
-  - name: ucd2018_cd2023_drugs_all
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2023_drugs
-  - name: ucd2018_cd2023_drugs_no2018
-    dataset: ucd-icd10-expanded
-    years: [2019, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2023_drugs
-  - name: ucd2018_cd2023_drugs_no2019
-    dataset: ucd-icd10-expanded
-    years: [2018, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2023_drugs
-  - name: ucd2018_cd2023_drugs_no2020
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2023_drugs
-  - name: ucd2018_cd2023_drugs_no2021
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2023_drugs
-  - name: ucd2018_cd2023_drugs_no2022
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2023, 2024]
-    icd10: *ucd2018_cd2023_drugs
-  - name: ucd2018_cd2023_drugs_no2023
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2024]
-    icd10: *ucd2018_cd2023_drugs
-  - name: ucd2018_cd2023_drugs_no2024
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023]
-    icd10: *ucd2018_cd2023_drugs
-  - name: ucd2018_cd2023_liver_all
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2023_liver
-  - name: ucd2018_cd2023_liver_no2018
-    dataset: ucd-icd10-expanded
-    years: [2019, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2023_liver
-  - name: ucd2018_cd2023_liver_no2019
-    dataset: ucd-icd10-expanded
-    years: [2018, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2023_liver
-  - name: ucd2018_cd2023_liver_no2020
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2023_liver
-  - name: ucd2018_cd2023_liver_no2021
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2022, 2023, 2024]
-    icd10: *ucd2018_cd2023_liver
-  - name: ucd2018_cd2023_liver_no2022
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2023, 2024]
-    icd10: *ucd2018_cd2023_liver
-  - name: ucd2018_cd2023_liver_no2023
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2024]
-    icd10: *ucd2018_cd2023_liver
-  - name: ucd2018_cd2023_liver_no2024
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023]
-    icd10: *ucd2018_cd2023_liver
-  - name: ucd2018_jec2019_alcohol_all
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_jec2019_alcohol
-  - name: ucd2018_jec2019_alcohol_no2018
-    dataset: ucd-icd10-expanded
-    years: [2019, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_jec2019_alcohol
-  - name: ucd2018_jec2019_alcohol_no2019
-    dataset: ucd-icd10-expanded
-    years: [2018, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_jec2019_alcohol
-  - name: ucd2018_jec2019_alcohol_no2020
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_jec2019_alcohol
-  - name: ucd2018_jec2019_alcohol_no2021
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2022, 2023, 2024]
-    icd10: *ucd2018_jec2019_alcohol
-  - name: ucd2018_jec2019_alcohol_no2022
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2023, 2024]
-    icd10: *ucd2018_jec2019_alcohol
-  - name: ucd2018_jec2019_alcohol_no2023
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2024]
-    icd10: *ucd2018_jec2019_alcohol
-  - name: ucd2018_jec2019_alcohol_no2024
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023]
-    icd10: *ucd2018_jec2019_alcohol
-  - name: ucd2018_jec2019_drugs_all
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_jec2019_drugs
-  - name: ucd2018_jec2019_drugs_no2018
-    dataset: ucd-icd10-expanded
-    years: [2019, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_jec2019_drugs
-  - name: ucd2018_jec2019_drugs_no2019
-    dataset: ucd-icd10-expanded
-    years: [2018, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_jec2019_drugs
-  - name: ucd2018_jec2019_drugs_no2020
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_jec2019_drugs
-  - name: ucd2018_jec2019_drugs_no2021
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2022, 2023, 2024]
-    icd10: *ucd2018_jec2019_drugs
-  - name: ucd2018_jec2019_drugs_no2022
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2023, 2024]
-    icd10: *ucd2018_jec2019_drugs
-  - name: ucd2018_jec2019_drugs_no2023
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2024]
-    icd10: *ucd2018_jec2019_drugs
-  - name: ucd2018_jec2019_drugs_no2024
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023]
-    icd10: *ucd2018_jec2019_drugs
-  - name: ucd2018_nchs_alcohol_all
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_nchs_alcohol
-  - name: ucd2018_nchs_alcohol_no2018
-    dataset: ucd-icd10-expanded
-    years: [2019, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_nchs_alcohol
-  - name: ucd2018_nchs_alcohol_no2019
-    dataset: ucd-icd10-expanded
-    years: [2018, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_nchs_alcohol
-  - name: ucd2018_nchs_alcohol_no2020
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_nchs_alcohol
-  - name: ucd2018_nchs_alcohol_no2021
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2022, 2023, 2024]
-    icd10: *ucd2018_nchs_alcohol
-  - name: ucd2018_nchs_alcohol_no2022
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2023, 2024]
-    icd10: *ucd2018_nchs_alcohol
-  - name: ucd2018_nchs_alcohol_no2023
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2024]
-    icd10: *ucd2018_nchs_alcohol
-  - name: ucd2018_nchs_alcohol_no2024
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023]
-    icd10: *ucd2018_nchs_alcohol
-  - name: ucd2018_nchs_drugs_all
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_nchs_drugs
-  - name: ucd2018_nchs_drugs_no2018
-    dataset: ucd-icd10-expanded
-    years: [2019, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_nchs_drugs
-  - name: ucd2018_nchs_drugs_no2019
-    dataset: ucd-icd10-expanded
-    years: [2018, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_nchs_drugs
-  - name: ucd2018_nchs_drugs_no2020
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_nchs_drugs
-  - name: ucd2018_nchs_drugs_no2021
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2022, 2023, 2024]
-    icd10: *ucd2018_nchs_drugs
-  - name: ucd2018_nchs_drugs_no2022
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2023, 2024]
-    icd10: *ucd2018_nchs_drugs
-  - name: ucd2018_nchs_drugs_no2023
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2024]
-    icd10: *ucd2018_nchs_drugs
-  - name: ucd2018_nchs_drugs_no2024
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023]
-    icd10: *ucd2018_nchs_drugs
-  - name: ucd2018_jec_nchs_liver_all
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_jec_nchs_liver
-  - name: ucd2018_jec_nchs_liver_no2018
-    dataset: ucd-icd10-expanded
-    years: [2019, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_jec_nchs_liver
-  - name: ucd2018_jec_nchs_liver_no2019
-    dataset: ucd-icd10-expanded
-    years: [2018, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_jec_nchs_liver
-  - name: ucd2018_jec_nchs_liver_no2020
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_jec_nchs_liver
-  - name: ucd2018_jec_nchs_liver_no2021
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2022, 2023, 2024]
-    icd10: *ucd2018_jec_nchs_liver
-  - name: ucd2018_jec_nchs_liver_no2022
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2023, 2024]
-    icd10: *ucd2018_jec_nchs_liver
-  - name: ucd2018_jec_nchs_liver_no2023
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2024]
-    icd10: *ucd2018_jec_nchs_liver
-  - name: ucd2018_jec_nchs_liver_no2024
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023]
-    icd10: *ucd2018_jec_nchs_liver
-  - name: ucd2018_suicide_all
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_suicide
-  - name: ucd2018_suicide_no2018
-    dataset: ucd-icd10-expanded
-    years: [2019, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_suicide
-  - name: ucd2018_suicide_no2019
-    dataset: ucd-icd10-expanded
-    years: [2018, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_suicide
-  - name: ucd2018_suicide_no2020
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_suicide
-  - name: ucd2018_suicide_no2021
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2022, 2023, 2024]
-    icd10: *ucd2018_suicide
-  - name: ucd2018_suicide_no2022
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2023, 2024]
-    icd10: *ucd2018_suicide
-  - name: ucd2018_suicide_no2023
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2024]
-    icd10: *ucd2018_suicide
-  - name: ucd2018_suicide_no2024
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023]
-    icd10: *ucd2018_suicide
-  - name: ucd2018_homicide_all
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_homicide
-  - name: ucd2018_homicide_no2018
-    dataset: ucd-icd10-expanded
-    years: [2019, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_homicide
-  - name: ucd2018_homicide_no2019
-    dataset: ucd-icd10-expanded
-    years: [2018, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_homicide
-  - name: ucd2018_homicide_no2020
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_homicide
-  - name: ucd2018_homicide_no2021
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2022, 2023, 2024]
-    icd10: *ucd2018_homicide
-  - name: ucd2018_homicide_no2022
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2023, 2024]
-    icd10: *ucd2018_homicide
-  - name: ucd2018_homicide_no2023
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2024]
-    icd10: *ucd2018_homicide
-  - name: ucd2018_homicide_no2024
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023]
-    icd10: *ucd2018_homicide
-  - name: ucd2018_homicide_legal_all
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_homicide_legal
-  - name: ucd2018_homicide_legal_no2018
-    dataset: ucd-icd10-expanded
-    years: [2019, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_homicide_legal
-  - name: ucd2018_homicide_legal_no2019
-    dataset: ucd-icd10-expanded
-    years: [2018, 2020, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_homicide_legal
-  - name: ucd2018_homicide_legal_no2020
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2021, 2022, 2023, 2024]
-    icd10: *ucd2018_homicide_legal
-  - name: ucd2018_homicide_legal_no2021
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2022, 2023, 2024]
-    icd10: *ucd2018_homicide_legal
-  - name: ucd2018_homicide_legal_no2022
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2023, 2024]
-    icd10: *ucd2018_homicide_legal
-  - name: ucd2018_homicide_legal_no2023
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2024]
-    icd10: *ucd2018_homicide_legal
-  - name: ucd2018_homicide_legal_no2024
-    dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023]
-    icd10: *ucd2018_homicide_legal
   - name: ucd2018_allcause_all
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_allcause
   - name: ucd2018_allcause_no2018
     dataset: ucd-icd10-expanded
-    years: [2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_allcause
   - name: ucd2018_allcause_no2019
     dataset: ucd-icd10-expanded
-    years: [2018, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_allcause
   - name: ucd2018_allcause_no2020
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_allcause
   - name: ucd2018_allcause_no2021
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_allcause
   - name: ucd2018_allcause_no2022
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2023, 2024, 2025]
     icd10: *ucd2018_allcause
   - name: ucd2018_allcause_no2023
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2024, 2025]
     icd10: *ucd2018_allcause
   - name: ucd2018_allcause_no2024
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2025]
+    icd10: *ucd2018_allcause
+  - name: ucd2018_allcause_no2025
+    dataset: ucd-icd10-expanded
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
     icd10: *ucd2018_allcause
   - name: ucd2018_not_cd2015_alcohol_all
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2015_alcohol
   - name: ucd2018_not_cd2015_alcohol_no2018
     dataset: ucd-icd10-expanded
-    years: [2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2015_alcohol
   - name: ucd2018_not_cd2015_alcohol_no2019
     dataset: ucd-icd10-expanded
-    years: [2018, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2015_alcohol
   - name: ucd2018_not_cd2015_alcohol_no2020
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2015_alcohol
   - name: ucd2018_not_cd2015_alcohol_no2021
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2015_alcohol
   - name: ucd2018_not_cd2015_alcohol_no2022
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2015_alcohol
   - name: ucd2018_not_cd2015_alcohol_no2023
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2024, 2025]
     icd10: *ucd2018_not_cd2015_alcohol
   - name: ucd2018_not_cd2015_alcohol_no2024
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2025]
+    icd10: *ucd2018_not_cd2015_alcohol
+  - name: ucd2018_not_cd2015_alcohol_no2025
+    dataset: ucd-icd10-expanded
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
     icd10: *ucd2018_not_cd2015_alcohol
   - name: ucd2018_not_cd2015_drugs_all
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2015_drugs
   - name: ucd2018_not_cd2015_drugs_no2018
     dataset: ucd-icd10-expanded
-    years: [2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2015_drugs
   - name: ucd2018_not_cd2015_drugs_no2019
     dataset: ucd-icd10-expanded
-    years: [2018, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2015_drugs
   - name: ucd2018_not_cd2015_drugs_no2020
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2015_drugs
   - name: ucd2018_not_cd2015_drugs_no2021
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2015_drugs
   - name: ucd2018_not_cd2015_drugs_no2022
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2015_drugs
   - name: ucd2018_not_cd2015_drugs_no2023
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2024, 2025]
     icd10: *ucd2018_not_cd2015_drugs
   - name: ucd2018_not_cd2015_drugs_no2024
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2025]
+    icd10: *ucd2018_not_cd2015_drugs
+  - name: ucd2018_not_cd2015_drugs_no2025
+    dataset: ucd-icd10-expanded
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
     icd10: *ucd2018_not_cd2015_drugs
   - name: ucd2018_not_cd2015_liver_all
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2015_liver
   - name: ucd2018_not_cd2015_liver_no2018
     dataset: ucd-icd10-expanded
-    years: [2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2015_liver
   - name: ucd2018_not_cd2015_liver_no2019
     dataset: ucd-icd10-expanded
-    years: [2018, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2015_liver
   - name: ucd2018_not_cd2015_liver_no2020
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2015_liver
   - name: ucd2018_not_cd2015_liver_no2021
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2015_liver
   - name: ucd2018_not_cd2015_liver_no2022
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2015_liver
   - name: ucd2018_not_cd2015_liver_no2023
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2024, 2025]
     icd10: *ucd2018_not_cd2015_liver
   - name: ucd2018_not_cd2015_liver_no2024
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2025]
+    icd10: *ucd2018_not_cd2015_liver
+  - name: ucd2018_not_cd2015_liver_no2025
+    dataset: ucd-icd10-expanded
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
     icd10: *ucd2018_not_cd2015_liver
   - name: ucd2018_not_cd2023_alcohol_all
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2023_alcohol
   - name: ucd2018_not_cd2023_alcohol_no2018
     dataset: ucd-icd10-expanded
-    years: [2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2023_alcohol
   - name: ucd2018_not_cd2023_alcohol_no2019
     dataset: ucd-icd10-expanded
-    years: [2018, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2023_alcohol
   - name: ucd2018_not_cd2023_alcohol_no2020
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2023_alcohol
   - name: ucd2018_not_cd2023_alcohol_no2021
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2023_alcohol
   - name: ucd2018_not_cd2023_alcohol_no2022
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2023_alcohol
   - name: ucd2018_not_cd2023_alcohol_no2023
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2024, 2025]
     icd10: *ucd2018_not_cd2023_alcohol
   - name: ucd2018_not_cd2023_alcohol_no2024
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2025]
+    icd10: *ucd2018_not_cd2023_alcohol
+  - name: ucd2018_not_cd2023_alcohol_no2025
+    dataset: ucd-icd10-expanded
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
     icd10: *ucd2018_not_cd2023_alcohol
   - name: ucd2018_not_cd2023_drugs_all
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2023_drugs
   - name: ucd2018_not_cd2023_drugs_no2018
     dataset: ucd-icd10-expanded
-    years: [2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2023_drugs
   - name: ucd2018_not_cd2023_drugs_no2019
     dataset: ucd-icd10-expanded
-    years: [2018, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2023_drugs
   - name: ucd2018_not_cd2023_drugs_no2020
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2023_drugs
   - name: ucd2018_not_cd2023_drugs_no2021
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2023_drugs
   - name: ucd2018_not_cd2023_drugs_no2022
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2023_drugs
   - name: ucd2018_not_cd2023_drugs_no2023
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2024, 2025]
     icd10: *ucd2018_not_cd2023_drugs
   - name: ucd2018_not_cd2023_drugs_no2024
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2025]
+    icd10: *ucd2018_not_cd2023_drugs
+  - name: ucd2018_not_cd2023_drugs_no2025
+    dataset: ucd-icd10-expanded
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
     icd10: *ucd2018_not_cd2023_drugs
   - name: ucd2018_not_cd2023_liver_all
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2023_liver
   - name: ucd2018_not_cd2023_liver_no2018
     dataset: ucd-icd10-expanded
-    years: [2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2023_liver
   - name: ucd2018_not_cd2023_liver_no2019
     dataset: ucd-icd10-expanded
-    years: [2018, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2023_liver
   - name: ucd2018_not_cd2023_liver_no2020
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2023_liver
   - name: ucd2018_not_cd2023_liver_no2021
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2023_liver
   - name: ucd2018_not_cd2023_liver_no2022
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2023, 2024, 2025]
     icd10: *ucd2018_not_cd2023_liver
   - name: ucd2018_not_cd2023_liver_no2023
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2024, 2025]
     icd10: *ucd2018_not_cd2023_liver
   - name: ucd2018_not_cd2023_liver_no2024
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2025]
+    icd10: *ucd2018_not_cd2023_liver
+  - name: ucd2018_not_cd2023_liver_no2025
+    dataset: ucd-icd10-expanded
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
     icd10: *ucd2018_not_cd2023_liver
   - name: ucd2018_not_jec2019_alcohol_all
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_jec2019_alcohol
   - name: ucd2018_not_jec2019_alcohol_no2018
     dataset: ucd-icd10-expanded
-    years: [2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_jec2019_alcohol
   - name: ucd2018_not_jec2019_alcohol_no2019
     dataset: ucd-icd10-expanded
-    years: [2018, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_jec2019_alcohol
   - name: ucd2018_not_jec2019_alcohol_no2020
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_jec2019_alcohol
   - name: ucd2018_not_jec2019_alcohol_no2021
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_jec2019_alcohol
   - name: ucd2018_not_jec2019_alcohol_no2022
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2023, 2024, 2025]
     icd10: *ucd2018_not_jec2019_alcohol
   - name: ucd2018_not_jec2019_alcohol_no2023
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2024, 2025]
     icd10: *ucd2018_not_jec2019_alcohol
   - name: ucd2018_not_jec2019_alcohol_no2024
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2025]
+    icd10: *ucd2018_not_jec2019_alcohol
+  - name: ucd2018_not_jec2019_alcohol_no2025
+    dataset: ucd-icd10-expanded
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
     icd10: *ucd2018_not_jec2019_alcohol
   - name: ucd2018_not_jec2019_drugs_all
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_jec2019_drugs
   - name: ucd2018_not_jec2019_drugs_no2018
     dataset: ucd-icd10-expanded
-    years: [2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_jec2019_drugs
   - name: ucd2018_not_jec2019_drugs_no2019
     dataset: ucd-icd10-expanded
-    years: [2018, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_jec2019_drugs
   - name: ucd2018_not_jec2019_drugs_no2020
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_jec2019_drugs
   - name: ucd2018_not_jec2019_drugs_no2021
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_jec2019_drugs
   - name: ucd2018_not_jec2019_drugs_no2022
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2023, 2024, 2025]
     icd10: *ucd2018_not_jec2019_drugs
   - name: ucd2018_not_jec2019_drugs_no2023
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2024, 2025]
     icd10: *ucd2018_not_jec2019_drugs
   - name: ucd2018_not_jec2019_drugs_no2024
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2025]
+    icd10: *ucd2018_not_jec2019_drugs
+  - name: ucd2018_not_jec2019_drugs_no2025
+    dataset: ucd-icd10-expanded
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
     icd10: *ucd2018_not_jec2019_drugs
   - name: ucd2018_not_nchs_alcohol_all
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_nchs_alcohol
   - name: ucd2018_not_nchs_alcohol_no2018
     dataset: ucd-icd10-expanded
-    years: [2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_nchs_alcohol
   - name: ucd2018_not_nchs_alcohol_no2019
     dataset: ucd-icd10-expanded
-    years: [2018, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_nchs_alcohol
   - name: ucd2018_not_nchs_alcohol_no2020
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_nchs_alcohol
   - name: ucd2018_not_nchs_alcohol_no2021
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_nchs_alcohol
   - name: ucd2018_not_nchs_alcohol_no2022
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2023, 2024, 2025]
     icd10: *ucd2018_not_nchs_alcohol
   - name: ucd2018_not_nchs_alcohol_no2023
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2024, 2025]
     icd10: *ucd2018_not_nchs_alcohol
   - name: ucd2018_not_nchs_alcohol_no2024
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2025]
+    icd10: *ucd2018_not_nchs_alcohol
+  - name: ucd2018_not_nchs_alcohol_no2025
+    dataset: ucd-icd10-expanded
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
     icd10: *ucd2018_not_nchs_alcohol
   - name: ucd2018_not_nchs_drugs_all
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_nchs_drugs
   - name: ucd2018_not_nchs_drugs_no2018
     dataset: ucd-icd10-expanded
-    years: [2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_nchs_drugs
   - name: ucd2018_not_nchs_drugs_no2019
     dataset: ucd-icd10-expanded
-    years: [2018, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_nchs_drugs
   - name: ucd2018_not_nchs_drugs_no2020
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_nchs_drugs
   - name: ucd2018_not_nchs_drugs_no2021
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_nchs_drugs
   - name: ucd2018_not_nchs_drugs_no2022
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2023, 2024, 2025]
     icd10: *ucd2018_not_nchs_drugs
   - name: ucd2018_not_nchs_drugs_no2023
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2024, 2025]
     icd10: *ucd2018_not_nchs_drugs
   - name: ucd2018_not_nchs_drugs_no2024
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2025]
+    icd10: *ucd2018_not_nchs_drugs
+  - name: ucd2018_not_nchs_drugs_no2025
+    dataset: ucd-icd10-expanded
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
     icd10: *ucd2018_not_nchs_drugs
   - name: ucd2018_not_jec_nchs_liver_all
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_jec_nchs_liver
   - name: ucd2018_not_jec_nchs_liver_no2018
     dataset: ucd-icd10-expanded
-    years: [2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_jec_nchs_liver
   - name: ucd2018_not_jec_nchs_liver_no2019
     dataset: ucd-icd10-expanded
-    years: [2018, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_jec_nchs_liver
   - name: ucd2018_not_jec_nchs_liver_no2020
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_jec_nchs_liver
   - name: ucd2018_not_jec_nchs_liver_no2021
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_jec_nchs_liver
   - name: ucd2018_not_jec_nchs_liver_no2022
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2023, 2024, 2025]
     icd10: *ucd2018_not_jec_nchs_liver
   - name: ucd2018_not_jec_nchs_liver_no2023
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2024, 2025]
     icd10: *ucd2018_not_jec_nchs_liver
   - name: ucd2018_not_jec_nchs_liver_no2024
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2025]
+    icd10: *ucd2018_not_jec_nchs_liver
+  - name: ucd2018_not_jec_nchs_liver_no2025
+    dataset: ucd-icd10-expanded
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
     icd10: *ucd2018_not_jec_nchs_liver
   - name: ucd2018_not_suicide_all
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_suicide
   - name: ucd2018_not_suicide_no2018
     dataset: ucd-icd10-expanded
-    years: [2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_suicide
   - name: ucd2018_not_suicide_no2019
     dataset: ucd-icd10-expanded
-    years: [2018, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_suicide
   - name: ucd2018_not_suicide_no2020
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_suicide
   - name: ucd2018_not_suicide_no2021
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_suicide
   - name: ucd2018_not_suicide_no2022
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2023, 2024, 2025]
     icd10: *ucd2018_not_suicide
   - name: ucd2018_not_suicide_no2023
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2024, 2025]
     icd10: *ucd2018_not_suicide
   - name: ucd2018_not_suicide_no2024
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2025]
+    icd10: *ucd2018_not_suicide
+  - name: ucd2018_not_suicide_no2025
+    dataset: ucd-icd10-expanded
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
     icd10: *ucd2018_not_suicide
   - name: ucd2018_not_homicide_all
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_homicide
   - name: ucd2018_not_homicide_no2018
     dataset: ucd-icd10-expanded
-    years: [2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_homicide
   - name: ucd2018_not_homicide_no2019
     dataset: ucd-icd10-expanded
-    years: [2018, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_homicide
   - name: ucd2018_not_homicide_no2020
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_homicide
   - name: ucd2018_not_homicide_no2021
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_homicide
   - name: ucd2018_not_homicide_no2022
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2023, 2024, 2025]
     icd10: *ucd2018_not_homicide
   - name: ucd2018_not_homicide_no2023
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2024, 2025]
     icd10: *ucd2018_not_homicide
   - name: ucd2018_not_homicide_no2024
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2025]
+    icd10: *ucd2018_not_homicide
+  - name: ucd2018_not_homicide_no2025
+    dataset: ucd-icd10-expanded
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
     icd10: *ucd2018_not_homicide
   - name: ucd2018_not_homicide_legal_all
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_homicide_legal
   - name: ucd2018_not_homicide_legal_no2018
     dataset: ucd-icd10-expanded
-    years: [2019, 2020, 2021, 2022, 2023, 2024]
+    years: [2019, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_homicide_legal
   - name: ucd2018_not_homicide_legal_no2019
     dataset: ucd-icd10-expanded
-    years: [2018, 2020, 2021, 2022, 2023, 2024]
+    years: [2018, 2020, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_homicide_legal
   - name: ucd2018_not_homicide_legal_no2020
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2021, 2022, 2023, 2024]
+    years: [2018, 2019, 2021, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_homicide_legal
   - name: ucd2018_not_homicide_legal_no2021
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2022, 2023, 2024]
+    years: [2018, 2019, 2020, 2022, 2023, 2024, 2025]
     icd10: *ucd2018_not_homicide_legal
   - name: ucd2018_not_homicide_legal_no2022
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2023, 2024]
+    years: [2018, 2019, 2020, 2021, 2023, 2024, 2025]
     icd10: *ucd2018_not_homicide_legal
   - name: ucd2018_not_homicide_legal_no2023
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2024]
+    years: [2018, 2019, 2020, 2021, 2022, 2024, 2025]
     icd10: *ucd2018_not_homicide_legal
   - name: ucd2018_not_homicide_legal_no2024
     dataset: ucd-icd10-expanded
-    years: [2018, 2019, 2020, 2021, 2022, 2023]
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2025]
     icd10: *ucd2018_not_homicide_legal
-  - name: ucd1999_cd2015_alcohol_all
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_alcohol
-  - name: ucd1999_cd2015_alcohol_no1999
-    dataset: ucd-icd10
-    years: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_alcohol
-  - name: ucd1999_cd2015_alcohol_no2000
-    dataset: ucd-icd10
-    years: [1999, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_alcohol
-  - name: ucd1999_cd2015_alcohol_no2001
-    dataset: ucd-icd10
-    years: [1999, 2000, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_alcohol
-  - name: ucd1999_cd2015_alcohol_no2002
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_alcohol
-  - name: ucd1999_cd2015_alcohol_no2003
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_alcohol
-  - name: ucd1999_cd2015_alcohol_no2004
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_alcohol
-  - name: ucd1999_cd2015_alcohol_no2005
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_alcohol
-  - name: ucd1999_cd2015_alcohol_no2006
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_alcohol
-  - name: ucd1999_cd2015_alcohol_no2007
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_alcohol
-  - name: ucd1999_cd2015_alcohol_no2008
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_alcohol
-  - name: ucd1999_cd2015_alcohol_no2009
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_alcohol
-  - name: ucd1999_cd2015_alcohol_no2010
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_alcohol
-  - name: ucd1999_cd2015_alcohol_no2011
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_alcohol
-  - name: ucd1999_cd2015_alcohol_no2012
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_alcohol
-  - name: ucd1999_cd2015_alcohol_no2013
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_alcohol
-  - name: ucd1999_cd2015_alcohol_no2014
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_alcohol
-  - name: ucd1999_cd2015_alcohol_no2015
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2016, 2017]
-    icd10: *ucd1999_cd2015_alcohol
-  - name: ucd1999_cd2015_alcohol_no2016
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2017]
-    icd10: *ucd1999_cd2015_alcohol
-  - name: ucd1999_cd2015_alcohol_no2017
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016]
-    icd10: *ucd1999_cd2015_alcohol
-  - name: ucd1999_cd2015_drugs_all
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_drugs
-  - name: ucd1999_cd2015_drugs_no1999
-    dataset: ucd-icd10
-    years: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_drugs
-  - name: ucd1999_cd2015_drugs_no2000
-    dataset: ucd-icd10
-    years: [1999, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_drugs
-  - name: ucd1999_cd2015_drugs_no2001
-    dataset: ucd-icd10
-    years: [1999, 2000, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_drugs
-  - name: ucd1999_cd2015_drugs_no2002
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_drugs
-  - name: ucd1999_cd2015_drugs_no2003
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_drugs
-  - name: ucd1999_cd2015_drugs_no2004
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_drugs
-  - name: ucd1999_cd2015_drugs_no2005
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_drugs
-  - name: ucd1999_cd2015_drugs_no2006
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_drugs
-  - name: ucd1999_cd2015_drugs_no2007
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_drugs
-  - name: ucd1999_cd2015_drugs_no2008
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_drugs
-  - name: ucd1999_cd2015_drugs_no2009
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_drugs
-  - name: ucd1999_cd2015_drugs_no2010
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_drugs
-  - name: ucd1999_cd2015_drugs_no2011
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_drugs
-  - name: ucd1999_cd2015_drugs_no2012
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_drugs
-  - name: ucd1999_cd2015_drugs_no2013
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_drugs
-  - name: ucd1999_cd2015_drugs_no2014
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_drugs
-  - name: ucd1999_cd2015_drugs_no2015
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2016, 2017]
-    icd10: *ucd1999_cd2015_drugs
-  - name: ucd1999_cd2015_drugs_no2016
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2017]
-    icd10: *ucd1999_cd2015_drugs
-  - name: ucd1999_cd2015_drugs_no2017
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016]
-    icd10: *ucd1999_cd2015_drugs
-  - name: ucd1999_cd2015_liver_all
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_liver
-  - name: ucd1999_cd2015_liver_no1999
-    dataset: ucd-icd10
-    years: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_liver
-  - name: ucd1999_cd2015_liver_no2000
-    dataset: ucd-icd10
-    years: [1999, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_liver
-  - name: ucd1999_cd2015_liver_no2001
-    dataset: ucd-icd10
-    years: [1999, 2000, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_liver
-  - name: ucd1999_cd2015_liver_no2002
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_liver
-  - name: ucd1999_cd2015_liver_no2003
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_liver
-  - name: ucd1999_cd2015_liver_no2004
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_liver
-  - name: ucd1999_cd2015_liver_no2005
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_liver
-  - name: ucd1999_cd2015_liver_no2006
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_liver
-  - name: ucd1999_cd2015_liver_no2007
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_liver
-  - name: ucd1999_cd2015_liver_no2008
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_liver
-  - name: ucd1999_cd2015_liver_no2009
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_liver
-  - name: ucd1999_cd2015_liver_no2010
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_liver
-  - name: ucd1999_cd2015_liver_no2011
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_liver
-  - name: ucd1999_cd2015_liver_no2012
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_liver
-  - name: ucd1999_cd2015_liver_no2013
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_liver
-  - name: ucd1999_cd2015_liver_no2014
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2015_liver
-  - name: ucd1999_cd2015_liver_no2015
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2016, 2017]
-    icd10: *ucd1999_cd2015_liver
-  - name: ucd1999_cd2015_liver_no2016
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2017]
-    icd10: *ucd1999_cd2015_liver
-  - name: ucd1999_cd2015_liver_no2017
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016]
-    icd10: *ucd1999_cd2015_liver
-  - name: ucd1999_cd2023_alcohol_all
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_alcohol
-  - name: ucd1999_cd2023_alcohol_no1999
-    dataset: ucd-icd10
-    years: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_alcohol
-  - name: ucd1999_cd2023_alcohol_no2000
-    dataset: ucd-icd10
-    years: [1999, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_alcohol
-  - name: ucd1999_cd2023_alcohol_no2001
-    dataset: ucd-icd10
-    years: [1999, 2000, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_alcohol
-  - name: ucd1999_cd2023_alcohol_no2002
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_alcohol
-  - name: ucd1999_cd2023_alcohol_no2003
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_alcohol
-  - name: ucd1999_cd2023_alcohol_no2004
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_alcohol
-  - name: ucd1999_cd2023_alcohol_no2005
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_alcohol
-  - name: ucd1999_cd2023_alcohol_no2006
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_alcohol
-  - name: ucd1999_cd2023_alcohol_no2007
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_alcohol
-  - name: ucd1999_cd2023_alcohol_no2008
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_alcohol
-  - name: ucd1999_cd2023_alcohol_no2009
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_alcohol
-  - name: ucd1999_cd2023_alcohol_no2010
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_alcohol
-  - name: ucd1999_cd2023_alcohol_no2011
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_alcohol
-  - name: ucd1999_cd2023_alcohol_no2012
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_alcohol
-  - name: ucd1999_cd2023_alcohol_no2013
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_alcohol
-  - name: ucd1999_cd2023_alcohol_no2014
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_alcohol
-  - name: ucd1999_cd2023_alcohol_no2015
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2016, 2017]
-    icd10: *ucd1999_cd2023_alcohol
-  - name: ucd1999_cd2023_alcohol_no2016
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2017]
-    icd10: *ucd1999_cd2023_alcohol
-  - name: ucd1999_cd2023_alcohol_no2017
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016]
-    icd10: *ucd1999_cd2023_alcohol
-  - name: ucd1999_cd2023_drugs_all
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_drugs
-  - name: ucd1999_cd2023_drugs_no1999
-    dataset: ucd-icd10
-    years: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_drugs
-  - name: ucd1999_cd2023_drugs_no2000
-    dataset: ucd-icd10
-    years: [1999, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_drugs
-  - name: ucd1999_cd2023_drugs_no2001
-    dataset: ucd-icd10
-    years: [1999, 2000, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_drugs
-  - name: ucd1999_cd2023_drugs_no2002
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_drugs
-  - name: ucd1999_cd2023_drugs_no2003
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_drugs
-  - name: ucd1999_cd2023_drugs_no2004
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_drugs
-  - name: ucd1999_cd2023_drugs_no2005
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_drugs
-  - name: ucd1999_cd2023_drugs_no2006
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_drugs
-  - name: ucd1999_cd2023_drugs_no2007
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_drugs
-  - name: ucd1999_cd2023_drugs_no2008
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_drugs
-  - name: ucd1999_cd2023_drugs_no2009
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_drugs
-  - name: ucd1999_cd2023_drugs_no2010
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_drugs
-  - name: ucd1999_cd2023_drugs_no2011
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_drugs
-  - name: ucd1999_cd2023_drugs_no2012
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_drugs
-  - name: ucd1999_cd2023_drugs_no2013
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_drugs
-  - name: ucd1999_cd2023_drugs_no2014
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_drugs
-  - name: ucd1999_cd2023_drugs_no2015
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2016, 2017]
-    icd10: *ucd1999_cd2023_drugs
-  - name: ucd1999_cd2023_drugs_no2016
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2017]
-    icd10: *ucd1999_cd2023_drugs
-  - name: ucd1999_cd2023_drugs_no2017
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016]
-    icd10: *ucd1999_cd2023_drugs
-  - name: ucd1999_cd2023_liver_all
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_liver
-  - name: ucd1999_cd2023_liver_no1999
-    dataset: ucd-icd10
-    years: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_liver
-  - name: ucd1999_cd2023_liver_no2000
-    dataset: ucd-icd10
-    years: [1999, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_liver
-  - name: ucd1999_cd2023_liver_no2001
-    dataset: ucd-icd10
-    years: [1999, 2000, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_liver
-  - name: ucd1999_cd2023_liver_no2002
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_liver
-  - name: ucd1999_cd2023_liver_no2003
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_liver
-  - name: ucd1999_cd2023_liver_no2004
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_liver
-  - name: ucd1999_cd2023_liver_no2005
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_liver
-  - name: ucd1999_cd2023_liver_no2006
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_liver
-  - name: ucd1999_cd2023_liver_no2007
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_liver
-  - name: ucd1999_cd2023_liver_no2008
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_liver
-  - name: ucd1999_cd2023_liver_no2009
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_liver
-  - name: ucd1999_cd2023_liver_no2010
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_liver
-  - name: ucd1999_cd2023_liver_no2011
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_liver
-  - name: ucd1999_cd2023_liver_no2012
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_liver
-  - name: ucd1999_cd2023_liver_no2013
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_liver
-  - name: ucd1999_cd2023_liver_no2014
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2015, 2016, 2017]
-    icd10: *ucd1999_cd2023_liver
-  - name: ucd1999_cd2023_liver_no2015
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2016, 2017]
-    icd10: *ucd1999_cd2023_liver
-  - name: ucd1999_cd2023_liver_no2016
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2017]
-    icd10: *ucd1999_cd2023_liver
-  - name: ucd1999_cd2023_liver_no2017
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016]
-    icd10: *ucd1999_cd2023_liver
-  - name: ucd1999_jec2019_alcohol_all
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_alcohol
-  - name: ucd1999_jec2019_alcohol_no1999
-    dataset: ucd-icd10
-    years: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_alcohol
-  - name: ucd1999_jec2019_alcohol_no2000
-    dataset: ucd-icd10
-    years: [1999, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_alcohol
-  - name: ucd1999_jec2019_alcohol_no2001
-    dataset: ucd-icd10
-    years: [1999, 2000, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_alcohol
-  - name: ucd1999_jec2019_alcohol_no2002
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_alcohol
-  - name: ucd1999_jec2019_alcohol_no2003
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_alcohol
-  - name: ucd1999_jec2019_alcohol_no2004
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_alcohol
-  - name: ucd1999_jec2019_alcohol_no2005
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_alcohol
-  - name: ucd1999_jec2019_alcohol_no2006
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_alcohol
-  - name: ucd1999_jec2019_alcohol_no2007
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_alcohol
-  - name: ucd1999_jec2019_alcohol_no2008
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_alcohol
-  - name: ucd1999_jec2019_alcohol_no2009
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_alcohol
-  - name: ucd1999_jec2019_alcohol_no2010
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_alcohol
-  - name: ucd1999_jec2019_alcohol_no2011
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_alcohol
-  - name: ucd1999_jec2019_alcohol_no2012
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_alcohol
-  - name: ucd1999_jec2019_alcohol_no2013
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_alcohol
-  - name: ucd1999_jec2019_alcohol_no2014
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_alcohol
-  - name: ucd1999_jec2019_alcohol_no2015
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2016, 2017]
-    icd10: *ucd1999_jec2019_alcohol
-  - name: ucd1999_jec2019_alcohol_no2016
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2017]
-    icd10: *ucd1999_jec2019_alcohol
-  - name: ucd1999_jec2019_alcohol_no2017
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016]
-    icd10: *ucd1999_jec2019_alcohol
-  - name: ucd1999_jec2019_drugs_all
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_drugs
-  - name: ucd1999_jec2019_drugs_no1999
-    dataset: ucd-icd10
-    years: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_drugs
-  - name: ucd1999_jec2019_drugs_no2000
-    dataset: ucd-icd10
-    years: [1999, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_drugs
-  - name: ucd1999_jec2019_drugs_no2001
-    dataset: ucd-icd10
-    years: [1999, 2000, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_drugs
-  - name: ucd1999_jec2019_drugs_no2002
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_drugs
-  - name: ucd1999_jec2019_drugs_no2003
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_drugs
-  - name: ucd1999_jec2019_drugs_no2004
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_drugs
-  - name: ucd1999_jec2019_drugs_no2005
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_drugs
-  - name: ucd1999_jec2019_drugs_no2006
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_drugs
-  - name: ucd1999_jec2019_drugs_no2007
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_drugs
-  - name: ucd1999_jec2019_drugs_no2008
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_drugs
-  - name: ucd1999_jec2019_drugs_no2009
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_drugs
-  - name: ucd1999_jec2019_drugs_no2010
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_drugs
-  - name: ucd1999_jec2019_drugs_no2011
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_drugs
-  - name: ucd1999_jec2019_drugs_no2012
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_drugs
-  - name: ucd1999_jec2019_drugs_no2013
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_drugs
-  - name: ucd1999_jec2019_drugs_no2014
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2015, 2016, 2017]
-    icd10: *ucd1999_jec2019_drugs
-  - name: ucd1999_jec2019_drugs_no2015
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2016, 2017]
-    icd10: *ucd1999_jec2019_drugs
-  - name: ucd1999_jec2019_drugs_no2016
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2017]
-    icd10: *ucd1999_jec2019_drugs
-  - name: ucd1999_jec2019_drugs_no2017
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016]
-    icd10: *ucd1999_jec2019_drugs
-  - name: ucd1999_nchs_alcohol_all
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_alcohol
-  - name: ucd1999_nchs_alcohol_no1999
-    dataset: ucd-icd10
-    years: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_alcohol
-  - name: ucd1999_nchs_alcohol_no2000
-    dataset: ucd-icd10
-    years: [1999, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_alcohol
-  - name: ucd1999_nchs_alcohol_no2001
-    dataset: ucd-icd10
-    years: [1999, 2000, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_alcohol
-  - name: ucd1999_nchs_alcohol_no2002
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_alcohol
-  - name: ucd1999_nchs_alcohol_no2003
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_alcohol
-  - name: ucd1999_nchs_alcohol_no2004
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_alcohol
-  - name: ucd1999_nchs_alcohol_no2005
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_alcohol
-  - name: ucd1999_nchs_alcohol_no2006
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_alcohol
-  - name: ucd1999_nchs_alcohol_no2007
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_alcohol
-  - name: ucd1999_nchs_alcohol_no2008
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_alcohol
-  - name: ucd1999_nchs_alcohol_no2009
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_alcohol
-  - name: ucd1999_nchs_alcohol_no2010
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_alcohol
-  - name: ucd1999_nchs_alcohol_no2011
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_alcohol
-  - name: ucd1999_nchs_alcohol_no2012
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_alcohol
-  - name: ucd1999_nchs_alcohol_no2013
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_alcohol
-  - name: ucd1999_nchs_alcohol_no2014
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_alcohol
-  - name: ucd1999_nchs_alcohol_no2015
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2016, 2017]
-    icd10: *ucd1999_nchs_alcohol
-  - name: ucd1999_nchs_alcohol_no2016
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2017]
-    icd10: *ucd1999_nchs_alcohol
-  - name: ucd1999_nchs_alcohol_no2017
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016]
-    icd10: *ucd1999_nchs_alcohol
-  - name: ucd1999_nchs_drugs_all
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_drugs
-  - name: ucd1999_nchs_drugs_no1999
-    dataset: ucd-icd10
-    years: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_drugs
-  - name: ucd1999_nchs_drugs_no2000
-    dataset: ucd-icd10
-    years: [1999, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_drugs
-  - name: ucd1999_nchs_drugs_no2001
-    dataset: ucd-icd10
-    years: [1999, 2000, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_drugs
-  - name: ucd1999_nchs_drugs_no2002
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_drugs
-  - name: ucd1999_nchs_drugs_no2003
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_drugs
-  - name: ucd1999_nchs_drugs_no2004
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_drugs
-  - name: ucd1999_nchs_drugs_no2005
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_drugs
-  - name: ucd1999_nchs_drugs_no2006
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_drugs
-  - name: ucd1999_nchs_drugs_no2007
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_drugs
-  - name: ucd1999_nchs_drugs_no2008
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_drugs
-  - name: ucd1999_nchs_drugs_no2009
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_drugs
-  - name: ucd1999_nchs_drugs_no2010
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_drugs
-  - name: ucd1999_nchs_drugs_no2011
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_drugs
-  - name: ucd1999_nchs_drugs_no2012
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_drugs
-  - name: ucd1999_nchs_drugs_no2013
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_drugs
-  - name: ucd1999_nchs_drugs_no2014
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2015, 2016, 2017]
-    icd10: *ucd1999_nchs_drugs
-  - name: ucd1999_nchs_drugs_no2015
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2016, 2017]
-    icd10: *ucd1999_nchs_drugs
-  - name: ucd1999_nchs_drugs_no2016
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2017]
-    icd10: *ucd1999_nchs_drugs
-  - name: ucd1999_nchs_drugs_no2017
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016]
-    icd10: *ucd1999_nchs_drugs
-  - name: ucd1999_jec_nchs_liver_all
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec_nchs_liver
-  - name: ucd1999_jec_nchs_liver_no1999
-    dataset: ucd-icd10
-    years: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec_nchs_liver
-  - name: ucd1999_jec_nchs_liver_no2000
-    dataset: ucd-icd10
-    years: [1999, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec_nchs_liver
-  - name: ucd1999_jec_nchs_liver_no2001
-    dataset: ucd-icd10
-    years: [1999, 2000, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec_nchs_liver
-  - name: ucd1999_jec_nchs_liver_no2002
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec_nchs_liver
-  - name: ucd1999_jec_nchs_liver_no2003
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec_nchs_liver
-  - name: ucd1999_jec_nchs_liver_no2004
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec_nchs_liver
-  - name: ucd1999_jec_nchs_liver_no2005
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec_nchs_liver
-  - name: ucd1999_jec_nchs_liver_no2006
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec_nchs_liver
-  - name: ucd1999_jec_nchs_liver_no2007
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec_nchs_liver
-  - name: ucd1999_jec_nchs_liver_no2008
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec_nchs_liver
-  - name: ucd1999_jec_nchs_liver_no2009
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec_nchs_liver
-  - name: ucd1999_jec_nchs_liver_no2010
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec_nchs_liver
-  - name: ucd1999_jec_nchs_liver_no2011
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec_nchs_liver
-  - name: ucd1999_jec_nchs_liver_no2012
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec_nchs_liver
-  - name: ucd1999_jec_nchs_liver_no2013
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_jec_nchs_liver
-  - name: ucd1999_jec_nchs_liver_no2014
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2015, 2016, 2017]
-    icd10: *ucd1999_jec_nchs_liver
-  - name: ucd1999_jec_nchs_liver_no2015
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2016, 2017]
-    icd10: *ucd1999_jec_nchs_liver
-  - name: ucd1999_jec_nchs_liver_no2016
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2017]
-    icd10: *ucd1999_jec_nchs_liver
-  - name: ucd1999_jec_nchs_liver_no2017
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016]
-    icd10: *ucd1999_jec_nchs_liver
-  - name: ucd1999_suicide_all
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_suicide
-  - name: ucd1999_suicide_no1999
-    dataset: ucd-icd10
-    years: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_suicide
-  - name: ucd1999_suicide_no2000
-    dataset: ucd-icd10
-    years: [1999, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_suicide
-  - name: ucd1999_suicide_no2001
-    dataset: ucd-icd10
-    years: [1999, 2000, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_suicide
-  - name: ucd1999_suicide_no2002
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_suicide
-  - name: ucd1999_suicide_no2003
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_suicide
-  - name: ucd1999_suicide_no2004
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_suicide
-  - name: ucd1999_suicide_no2005
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_suicide
-  - name: ucd1999_suicide_no2006
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_suicide
-  - name: ucd1999_suicide_no2007
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_suicide
-  - name: ucd1999_suicide_no2008
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_suicide
-  - name: ucd1999_suicide_no2009
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_suicide
-  - name: ucd1999_suicide_no2010
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_suicide
-  - name: ucd1999_suicide_no2011
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_suicide
-  - name: ucd1999_suicide_no2012
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_suicide
-  - name: ucd1999_suicide_no2013
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_suicide
-  - name: ucd1999_suicide_no2014
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2015, 2016, 2017]
-    icd10: *ucd1999_suicide
-  - name: ucd1999_suicide_no2015
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2016, 2017]
-    icd10: *ucd1999_suicide
-  - name: ucd1999_suicide_no2016
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2017]
-    icd10: *ucd1999_suicide
-  - name: ucd1999_suicide_no2017
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016]
-    icd10: *ucd1999_suicide
-  - name: ucd1999_homicide_all
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide
-  - name: ucd1999_homicide_no1999
-    dataset: ucd-icd10
-    years: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide
-  - name: ucd1999_homicide_no2000
-    dataset: ucd-icd10
-    years: [1999, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide
-  - name: ucd1999_homicide_no2001
-    dataset: ucd-icd10
-    years: [1999, 2000, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide
-  - name: ucd1999_homicide_no2002
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide
-  - name: ucd1999_homicide_no2003
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide
-  - name: ucd1999_homicide_no2004
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide
-  - name: ucd1999_homicide_no2005
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide
-  - name: ucd1999_homicide_no2006
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide
-  - name: ucd1999_homicide_no2007
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide
-  - name: ucd1999_homicide_no2008
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide
-  - name: ucd1999_homicide_no2009
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide
-  - name: ucd1999_homicide_no2010
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide
-  - name: ucd1999_homicide_no2011
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide
-  - name: ucd1999_homicide_no2012
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide
-  - name: ucd1999_homicide_no2013
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide
-  - name: ucd1999_homicide_no2014
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide
-  - name: ucd1999_homicide_no2015
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2016, 2017]
-    icd10: *ucd1999_homicide
-  - name: ucd1999_homicide_no2016
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2017]
-    icd10: *ucd1999_homicide
-  - name: ucd1999_homicide_no2017
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016]
-    icd10: *ucd1999_homicide
-  - name: ucd1999_homicide_legal_all
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide_legal
-  - name: ucd1999_homicide_legal_no1999
-    dataset: ucd-icd10
-    years: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide_legal
-  - name: ucd1999_homicide_legal_no2000
-    dataset: ucd-icd10
-    years: [1999, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide_legal
-  - name: ucd1999_homicide_legal_no2001
-    dataset: ucd-icd10
-    years: [1999, 2000, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide_legal
-  - name: ucd1999_homicide_legal_no2002
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide_legal
-  - name: ucd1999_homicide_legal_no2003
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide_legal
-  - name: ucd1999_homicide_legal_no2004
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide_legal
-  - name: ucd1999_homicide_legal_no2005
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide_legal
-  - name: ucd1999_homicide_legal_no2006
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide_legal
-  - name: ucd1999_homicide_legal_no2007
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide_legal
-  - name: ucd1999_homicide_legal_no2008
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide_legal
-  - name: ucd1999_homicide_legal_no2009
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide_legal
-  - name: ucd1999_homicide_legal_no2010
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide_legal
-  - name: ucd1999_homicide_legal_no2011
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2012, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide_legal
-  - name: ucd1999_homicide_legal_no2012
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2013, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide_legal
-  - name: ucd1999_homicide_legal_no2013
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2014, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide_legal
-  - name: ucd1999_homicide_legal_no2014
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2015, 2016, 2017]
-    icd10: *ucd1999_homicide_legal
-  - name: ucd1999_homicide_legal_no2015
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2016, 2017]
-    icd10: *ucd1999_homicide_legal
-  - name: ucd1999_homicide_legal_no2016
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2017]
-    icd10: *ucd1999_homicide_legal
-  - name: ucd1999_homicide_legal_no2017
-    dataset: ucd-icd10
-    years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016]
-    icd10: *ucd1999_homicide_legal
+  - name: ucd2018_not_homicide_legal_no2025
+    dataset: ucd-icd10-expanded
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
+    icd10: *ucd2018_not_homicide_legal
   - name: ucd1999_allcause_all
     dataset: ucd-icd10
     years: [1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]

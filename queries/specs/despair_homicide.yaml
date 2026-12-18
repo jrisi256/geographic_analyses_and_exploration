@@ -11,11 +11,13 @@ output: queries/despair_homicide_county.yaml
 group_by: [County]
 
 datasets:                      # name prefix: WONDER dataset and years
-  ucd2018: {dataset: ucd-icd10-expanded, years: 2018-2024}
+  ucd2018: {dataset: ucd-icd10-expanded, years: 2018-2025}
   ucd1999: {dataset: ucd-icd10, years: 1999-2017}
 
 allcause: true                 # also query all deaths ("allcause")
-complements: true              # also query everything except each cause ("not_<cause>")
+complements: true              # also query everything except each cause ("not_<cause>");
+                               # the causes themselves are then not queried (cause = allcause - not_cause)
+# cause_queries: true          # optional: query the causes themselves as well
 
 causes:
   # Case & Deaton 2015

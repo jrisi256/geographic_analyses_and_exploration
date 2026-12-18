@@ -3,11 +3,13 @@
     uv run wonder-build queries/specs/despair_homicide.yaml
     uv run wonder-build queries/specs/despair_homicide.yaml --validate
 
-For every dataset and cause the batch has one query per year pattern: all
-years, then every set of years that leaves exactly one out. With
-``allcause: true`` it adds all deaths, and with ``complements: true`` it adds,
-for each cause, all deaths *except* that cause (``not_<cause>``), so that
-cause = allcause - not_cause.
+For every code list the batch has one query per year pattern: all years, then
+every set of years that leaves exactly one out. With ``allcause: true`` it adds
+all deaths, and with ``complements: true`` it adds, for each cause, all deaths
+*except* that cause (``not_<cause>``), so that cause = allcause - not_cause.
+With complements on, the causes themselves are not queried (they are kept in
+the batch file as reference lists); set ``cause_queries: true`` to query them
+anyway. Without complements, causes are always queried.
 
 Complements are built from WONDER's ICD-10 tree. The parts of it a spec
 needs are opened in WONDER's Finder Tool (a browser runs briefly) and saved in
@@ -25,13 +27,16 @@ code; if that differs between years, the complement is split into year ranges
 <output>_coding_notes.md, because it affects what the data mean.
 
 --validate runs state-level queries checking allcause - not_cause == cause for
-every complement (and era), and appends the results to the coding notes.
+every complement (and era), and records the results in the coding notes with a
+fingerprint of exactly what it checked (each complement's codes and years, and
+its cause's codes). Results stay valid until one of those changes.
 """
 
 from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import re
 import sys
 import time
@@ -59,6 +64,7 @@ class Entry:
     codes: object  # list of codes, or "all"
     years: list[int]
     cause: str | None = None  # for complements: the cause they complement
+    query: bool = True  # False: kept as a reference list only, no download queries
 
 
 @dataclass
@@ -106,12 +112,15 @@ def plan(spec: dict) -> tuple[list[Entry], list[Finding]]:
     causes: dict[str, list] = spec["causes"]
     entries: list[Entry] = []
     findings: list[Finding] = []
+    # With complements, each cause is allcause - not_cause, so querying the
+    # cause itself is redundant; without them, it's the only way to get it.
+    cause_queries = spec.get("cause_queries", not spec.get("complements"))
 
     for prefix, (key, years) in datasets.items():
         if key not in DATASETS:
             sys.exit(f"Unknown dataset {key!r}; choices: {', '.join(DATASETS)}")
         for cause, codes in causes.items():
-            entries.append(Entry(prefix, key, cause, codes, years))
+            entries.append(Entry(prefix, key, cause, codes, years, query=cause_queries))
         if spec.get("allcause"):
             entries.append(Entry(prefix, key, "allcause", "all", years))
         if not spec.get("complements"):
@@ -126,7 +135,7 @@ def plan(spec: dict) -> tuple[list[Entry], list[Finding]]:
 
         split = {cause: tree.split_codes(codes) for cause, codes in causes.items()}
         all_split = sorted(set().union(*split.values()))
-        plain = plain_code_years(DATASETS[key], all_split, TREES / f"{key}.plain_codes.json")
+        plain = plain_code_years(DATASETS[key], all_split, years, TREES / f"{key}.plain_codes.json")
         plain = {code: {y: n for y, n in by_year.items() if int(y) in years} for code, by_year in plain.items()}
 
         for code in all_split:
@@ -156,11 +165,17 @@ def render(entries: list[Entry], spec: dict, spec_path: Path, notes_path: Path |
     ]
     if notes_path:
         out += [f"# Coding issues that affect these data are described in {notes_path}."]
-    out += ["", "# Code lists, defined once and reused below via *alias (ignored by the loader).", "cause_lists:"]
+    out += ["", "# Code lists, defined once and reused below via *alias (ignored by the loader).",
+            "# Lists marked (reference) define a cause but have no queries: with",
+            "# complements on, the cause is allcause - not_<cause>.",
+            "cause_lists:"]
     for e in entries:
-        out.append(f"  {e.prefix}_{e.name}: &{e.prefix}_{e.name} {flow(e.codes)}")
+        note = "  # (reference)" if not e.query else ""
+        out.append(f"  {e.prefix}_{e.name}: &{e.prefix}_{e.name} {flow(e.codes)}{note}")
     out += ["", "defaults:", f"  group_by: {flow(spec['group_by'])}", "", "queries:"]
     for e in entries:
+        if not e.query:
+            continue
         for label, ys in year_patterns(e.years):
             out += [
                 f"  - name: {e.prefix}_{e.name}_{label}",
@@ -213,6 +228,19 @@ def notes_markdown(findings: list[Finding], entries: list[Entry], spec_path: Pat
 
 
 # -- validation ------------------------------------------------------------------
+
+
+def validation_fingerprint(entries: list[Entry]) -> str:
+    """A short code for exactly what --validate checks: each complement's codes
+    and years, and the codes of the cause it complements. It changes whenever any
+    of those change, but not when download queries are added or dropped.
+    """
+    by_name = {(e.prefix, e.name): e for e in entries}
+    checked = sorted(
+        (e.dataset, e.prefix, e.name, flow(e.codes), e.years, flow(by_name[(e.prefix, e.cause)].codes))
+        for e in entries if e.cause
+    )
+    return hashlib.sha256(json.dumps(checked).encode()).hexdigest()[:12]
 
 
 def validate(entries: list[Entry], delay: float = 15) -> list[str]:
@@ -280,9 +308,9 @@ def _main() -> None:
     ap.add_argument("--validate", action="store_true",
                     help="check allcause - not_cause == cause for every complement with state-level "
                          "WONDER queries (~3 per complement) and record the results in the coding "
-                         "notes. Use it the first time and whenever the generated queries change; "
-                         "results are kept while they stay the same, otherwise the notes say "
-                         "'Not validated'. Exits with an error on any mismatch")
+                         "notes. Use it the first time and whenever causes, complements or years "
+                         "change; results are kept while those stay the same, otherwise the notes "
+                         "say 'Not validated'. Exits with an error on any mismatch")
     args = ap.parse_args()
 
     spec = yaml.safe_load(args.spec.read_text())
@@ -301,13 +329,11 @@ def _main() -> None:
                   f"affects {', '.join(f.causes)} (see {notes_path})")
         # Fingerprint of what was generated: validation results only stay valid
         # while the queries they checked are unchanged.
-        batch = out_path.read_text()
-        queries_only = batch[batch.index("cause_lists:"):]  # not the header comments
-        fingerprint = hashlib.sha256(queries_only.encode()).hexdigest()[:12]
+        fingerprint = validation_fingerprint(entries)
         heading = "## Validation (state level: allcause - not_cause == cause)"
         if args.validate:
             results = validate(entries)
-            section = (f"{heading}\n\nRun {time.strftime('%Y-%m-%d')} for batch fingerprint "
+            section = (f"{heading}\n\nRun {time.strftime('%Y-%m-%d')} for fingerprint "
                        f"`{fingerprint}`.\n\n" + "\n".join(f"* {r}" for r in results) + "\n")
             failed = any(r.startswith("MISMATCH") for r in results)
         else:
@@ -318,8 +344,9 @@ def _main() -> None:
             if was_validated and f"`{fingerprint}`" in previous:
                 section = previous  # same queries as last validated: keep the results
             else:
-                why = "the generated queries changed since the last validation" if was_validated else "never run"
-                section = (f"{heading}\n\n**Not validated** for batch fingerprint `{fingerprint}` ({why}). "
+                why = ("the causes, complements or years changed since the last validation"
+                       if was_validated else "not yet run for these definitions")
+                section = (f"{heading}\n\n**Not validated** for fingerprint `{fingerprint}` ({why}). "
                            f"Run `wonder-build <spec> --validate`.\n")
                 print(f"Not validated ({why}); consider --validate")
         notes_path.write_text(notes + "\n" + section)
