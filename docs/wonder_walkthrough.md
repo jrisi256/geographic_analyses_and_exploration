@@ -5,7 +5,7 @@ A worked example of the full process, start to finish: **suicide by county,
 outputs shown are real, from running these commands in this project.
 
 ```
-1. write a spec   →   2. wonder-build   →   3. dry run   →   4. wonder (download)   →   5. files in raw/wonder/
+1. write a spec  →  2. wonder-build  →  3. dry run  →  4. wonder (download)  →  5. wonder-check  →  6. files in raw/wonder/
 ```
 
 Run every command from the project root (the folder with `pyproject.toml`).
@@ -293,7 +293,39 @@ If something goes wrong:
 Interrupting (Ctrl+C) is safe for the same reason: re-running picks up where it
 stopped.
 
-## 5. What you get
+## 5. Check the files
+
+Before using the downloads, check them:
+
+```bash
+uv run wonder-check
+```
+
+Output when everything is fine (shortened):
+
+```
+Checking raw/wonder ...
+  ucd2018 (Underlying Cause of Death, 2018-2025, Single Race)
+    allcause      9 files   OK
+    not_suicide   9 files   OK
+
+18 files in 2 sets: all OK
+```
+
+When something is wrong, it says exactly what, for example after a download
+that stopped partway:
+
+```
+    not_suicide   3 files   PROBLEMS
+      - missing: ucd2018_not_suicide_no2020
+      - missing: ucd2018_not_suicide_no2021
+```
+
+Missing files: re-run the download command. Other problems (cut-off notes,
+wrong years, files from different WONDER releases): see the README's "Checking
+downloads". It only reads files and never contacts WONDER.
+
+## 6. What you get
 
 Each query becomes two files in `raw/wonder/`:
 
@@ -323,3 +355,4 @@ on them.
 3. `uv run wonder --config <batch> --dry-run` (with `--only ...` to pick part of a
    big batch) and check the list.
 4. The same without `--dry-run`, and re-run if anything failed.
+5. `uv run wonder-check` and fix anything it reports.

@@ -20,11 +20,13 @@ uv run playwright install chromium
 
 ### Running
 
-There are two commands:
+There are three commands:
 
 * `wonder` runs queries from a config file and saves the results.
 * `wonder-build` generates large batch config files from a short spec (see
   "Generating large batches" below).
+* `wonder-check` checks downloaded files before you use them (see "Checking
+  downloads" below).
 
 ```bash
 uv run wonder --config queries/example_single.yaml   # one file
@@ -35,6 +37,7 @@ uv run wonder --list-choices ucd-icd10-expanded      # group_by / age group labe
 uv run wonder --show-defaults ucd-icd10-expanded     # config keys and their defaults
 uv run wonder --help                                 # all options
 uv run wonder-build --help                           # the batch generator's options
+uv run wonder-check                                  # check the files in raw/wonder
 ```
 
 Each query is saved as `raw/wonder/<name>.tsv` (the data table) and
@@ -51,6 +54,17 @@ retried twice, then once more in a final pass after `--final-wait` seconds
 and screenshots of unexpected WONDER pages are saved in `<output-dir>/_debug/`.
 Re-running the same command retries just the missing queries.
 
+**Checking downloads.** After downloading, run `uv run wonder-check` (or
+`uv run wonder-check <folder>`). It groups files into sets by name (e.g. all
+`ucd1999_not_suicide_*` files) and checks that every file has its notes and
+isn't cut off, that each set has its all-years file and every `noYYYY` file,
+that each file covers exactly the years its name implies, that all files in a
+set come from the same WONDER release (CDC updates datasets, e.g. adding 2025;
+mixing releases would make the subtraction slightly wrong), and that all files
+list the same places. It prints OK or the exact problems for each set, and
+leftover partial downloads. It only reads files. It prints to the screen only;
+to keep a copy, use `uv run wonder-check > check_report.txt`.
+
 **Rate limits.** WONDER temporarily blocks an IP address that sends too many
 requests ("Too many requests ... Please wait 30 minutes"). If that happens, the
 scraper stops the whole run immediately (retrying would only extend the block);
@@ -58,7 +72,12 @@ wait at least that long, then re-run the same command. To avoid it, only one
 job talks to WONDER at a time on this machine: the scraper, the generator's
 checks and `--validate` all take a shared lock, and a second job waits
 ("Another job is using WONDER on this machine; waiting...") until the first
-finishes. Keep `--delay` at its default (15 s) for long batches.
+finishes. The block seems to depend on total traffic over the past hour or two,
+not just pace: about 200 queries in 2-3 hours triggered it twice. So the
+browser doesn't load what the scraper doesn't need (images, fonts,
+stylesheets, analytics), which cuts each query from about 95 requests to about
+32, and for long batches use a longer delay, e.g. `--delay 60` (about one query
+a minute), especially after other WONDER work the same day.
 
 See `queries/example_single.yaml` for every config key and its default, and
 `queries/example_batch.yaml` for running several queries with shared defaults.

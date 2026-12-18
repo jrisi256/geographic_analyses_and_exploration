@@ -21,6 +21,7 @@ Exploratory work; don't add publication safeguards unless asked.
 
 - `uv run wonder --config <batch.yaml> [--only PATTERN] [--dry-run]`: download queries
 - `uv run wonder-build queries/specs/<spec>.yaml [--validate]`: generate a batch file
+- `uv run wonder-check [folder]`: check downloaded files (run after every download)
 - Setup: `uv sync`, `uv run playwright install chromium`, `renv::restore()` in R
 - README.md documents the workflow in detail.
 

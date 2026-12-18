@@ -30,6 +30,17 @@ class RateLimited(RuntimeError):
     """WONDER has temporarily blocked this IP address for making too many requests."""
 
 
+SKIPPED_TYPES = {"image", "font", "stylesheet", "media"}
+
+
+def _skip_unneeded(route) -> None:
+    request = route.request
+    if request.resource_type in SKIPPED_TYPES or "wonder.cdc.gov" not in request.url:
+        route.abort()
+    else:
+        route.continue_()
+
+
 def check_blocked(page: Page) -> None:
     try:
         text = page.locator("body").inner_text(timeout=5_000)
@@ -46,11 +57,15 @@ class Session:
     Only one Session talks to WONDER at a time on this machine: entering one
     takes a lock, and a second one waits until the first finishes. Running
     several jobs at once is what gets an IP address blocked.
+
+    Images, fonts, stylesheets and non-WONDER requests (analytics) are not
+    loaded, which cuts the requests per query to about a third. (WONDER only
+    serves the request form through its terms page, so "I Agree" is still
+    clicked for every query.)
     """
 
     def __init__(self, headed: bool = False):
         self.headed = headed
-
     def __enter__(self) -> Session:
         LOCK_FILE.parent.mkdir(parents=True, exist_ok=True)
         self._lock = open(LOCK_FILE, "w")
@@ -61,6 +76,11 @@ class Session:
             fcntl.flock(self._lock, fcntl.LOCK_EX)
         self._pw = sync_playwright().start()
         self.browser: Browser = self._pw.chromium.launch(headless=not self.headed)
+        self.context = self.browser.new_context(accept_downloads=True)
+        # The scraper never looks at the page, so skip what it doesn't need:
+        # images, fonts, stylesheets, media, and anything not from WONDER
+        # (analytics). That's most of the ~95 requests a page otherwise makes.
+        self.context.route("**/*", _skip_unneeded)
         return self
 
     def __exit__(self, *exc) -> None:
@@ -73,7 +93,7 @@ class Session:
 
     def open_form(self, dataset: Dataset) -> Page:
         """Open a fresh tab on the dataset's request form, past the terms page."""
-        page = self.browser.new_page(accept_downloads=True)
+        page = self.context.new_page()
         page.goto(dataset.url, wait_until="domcontentloaded")
         check_blocked(page)
         agree = page.locator("input[name='action-I Agree']")

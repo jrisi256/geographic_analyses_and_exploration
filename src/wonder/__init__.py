@@ -17,6 +17,8 @@ Commands:
 * ``cli.py``   - ``wonder``: run queries from config files.
 * ``build.py`` - ``wonder-build``: generate leave-one-year-out batch files from a
   spec, with complements, coding notes and ``--validate``.
+* ``check.py`` - ``wonder-check``: check downloaded files (completeness, years,
+  WONDER release) before they're used.
 * ``icd10.py`` - WONDER's ICD-10 code tree, complements, and the check for
   codes recorded without sub-codes (used by ``wonder-build``).
 """

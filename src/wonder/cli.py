@@ -28,7 +28,8 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     p = argparse.ArgumentParser(
         prog="wonder", description="Run CDC WONDER queries from YAML configs.",
         epilog="To generate large leave-one-year-out batches (with complements and coding notes) "
-               "from a spec, see: uv run wonder-build --help",
+               "from a spec, see: uv run wonder-build --help. To check downloaded files, see: "
+               "uv run wonder-check --help",
     )
     p.add_argument("--config", type=Path, action="append", default=[],
                    help="YAML config file or folder of them; repeat for several")
