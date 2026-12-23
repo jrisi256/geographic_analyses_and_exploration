@@ -3482,5 +3482,17 @@ true
 "Y89": [
 "Y89 (Sequelae of other external causes)",
 true
+],
+"Y89.0": [
+"Y89.0 (Sequelae of legal intervention)",
+false
+],
+"Y89.1": [
+"Y89.1 (Sequelae of war operations)",
+false
+],
+"Y89.9": [
+"Y89.9 (Sequelae of unspecified external cause)",
+false
 ]
 }

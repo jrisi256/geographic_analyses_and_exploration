@@ -231,19 +231,24 @@ def explore(dataset: Dataset, tree: Tree, code_lists: list[list]) -> None:
             )
             return {v: (t.lstrip("+- ").strip(), t[:1] in "+-") for v, t in opts if v != "*All*"}
 
-        tree.add(read())  # the chapters
+        visible = read()  # a fresh form lists only the chapters
+        tree.add(visible)
         for round_ in range(1, 20):
             need = set().union(*(tree.to_open(c) for c in code_lists))
             if not need:
                 return
-            print(f"  {dataset.key}: opening {len(need)} node(s), round {round_}")
-            page.select_option(select, sorted(need))
+            # A node known from an earlier run may not be listed yet, because the
+            # branches above it are closed again: open the closest listed one instead.
+            listed = Tree(visible)
+            opening = {node.id for n in need if (node := listed._deepest_containing(*_span(n)))}
+            print(f"  {dataset.key}: opening {len(opening)} node(s), round {round_}")
+            page.select_option(select, sorted(opening))
             with page.expect_navigation(timeout=300_000):
                 page.click(f"input[name='finder-action-{var}-Open']", no_wait_after=True)
             page.wait_for_selector(select)
             page.wait_for_function("() => window.formHasLoaded === true", timeout=120_000)
-            before = len(tree.raw)
-            tree.add(read())
-            if len(tree.raw) == before:
-                raise RuntimeError(f"Opening {sorted(need)} in WONDER showed no new codes")
+            before, visible = visible, read()
+            tree.add(visible)
+            if not set(visible) - set(before):
+                raise RuntimeError(f"Opening {sorted(opening)} in WONDER showed no new codes")
         raise RuntimeError("ICD-10 tree exploration did not finish")

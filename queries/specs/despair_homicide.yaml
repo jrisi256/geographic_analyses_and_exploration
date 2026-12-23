@@ -45,7 +45,8 @@ causes:
   jec_nchs_liver: [K70]
   # Identical across all four sources
   suicide: [X60-X64, X65, X66-X84, Y87.0]
-  # Homicide, without and with legal intervention (excluding Y35.5, legal execution)
+  # Homicide, without and with legal intervention (excluding Y35.5, legal execution).
+  # Y89.0 = sequelae of legal intervention; it can't be split from sequelae of execution.
   homicide: [X85-X99, Y00-Y05, Y06.0-Y06.2, Y06.8, Y06.9, Y07.0-Y07.3, Y07.8, Y07.9, Y08, Y09, Y87.1]
   homicide_legal: [X85-X99, Y00-Y05, Y06.0-Y06.2, Y06.8, Y06.9, Y07.0-Y07.3, Y07.8, Y07.9, Y08, Y09, Y87.1,
-                   Y35.0-Y35.4, Y35.6, Y35.7]
+                   Y35.0-Y35.4, Y35.6, Y35.7, Y89.0]

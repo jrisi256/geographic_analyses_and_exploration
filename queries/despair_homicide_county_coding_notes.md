@@ -19,7 +19,7 @@ Complements: in those years the complement includes all of K85 (plain K85 deaths
 
 ## Validation (state level: allcause - not_cause == cause)
 
-Run 2026-12-17 for fingerprint `513c58839d3c`.
+Run 2026-12-23 for fingerprint `44e67a975061`: re-checked ucd1999_not_homicide_legal, ucd2018_not_homicide_legal. The other results are from 2026-12-17 (fingerprint `513c58839d3c`); their code lists and years have not changed since.
 
 * OK       ucd2018_not_cd2015_alcohol (2018-2025): 52/52 states match
 * OK       ucd2018_not_cd2015_drugs (2018-2025): 52/52 states match

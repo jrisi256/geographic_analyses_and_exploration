@@ -78,4 +78,4 @@ If you want to explore comparability ratios further, use [this website from the 
 Homicides have a more straightforward coding scheme compared to deaths of despair. I will detail here some decisions I make which differ from the NCHS's official definition:
 
 1. The NCHS include U01 and U02 which are homicides through terrorism. I do not think these codes are really applicable.
-2. Y35 (homicide through legal intervention) is not technically part of the NCHS's definition of homicide, but some other sources and researchers will include it. I calculate two versions of homicide. One with it, and one without it.
+2. Y35 (homicide through legal intervention excluding Y35.5 which is death from execution) and Y89.0 (sequelae of legal intervention although this includes execution) is not technically part of the NCHS's definition of homicide, but some other sources and researchers will include it. I calculate two versions of homicide. One with it, and one without it.
